@@ -1,5 +1,6 @@
 import { prisma } from "../../config/database.js";
 import { type CreateUserInput, type UpdateUserInput } from "./user.schema.js";
+import { Role } from "../../generated/prisma/enums.js"
 
 export const publicUserSelect = {
   id: true,
@@ -11,6 +12,15 @@ export const publicUserSelect = {
   createdAt: true,
   updatedAt: true,
 } as const;
+ 
+
+export interface UpdateUserRepoData {
+  name?: string;
+  email?: string;
+  password?: string;
+  role?: Role;
+}
+
 
 type CreateUserRepositoryInput = Omit<CreateUserInput, 'password'> & {
   passwordHash: string;
@@ -28,6 +38,7 @@ export async function createUser(data: CreateUserRepositoryInput) {
   });
 }
 
+<<<<<<< HEAD
 type UpdateUserRepositoryInput = Omit<UpdateUserInput, 'password'> & {
   passwordHash?: string;
 };
@@ -43,6 +54,13 @@ export async function updateUserById(id: number, data: UpdateUserRepositoryInput
       ...(data.role !== undefined && { role: data.role }),
     },
     select: publicUserSelect,
+=======
+
+export async function updateUserById(id: number, data: UpdateUserRepoData) {
+  return prisma.user.update({
+    where: { id },
+    data,
+>>>>>>> origin/main
   });
 }
 
