@@ -15,26 +15,26 @@ Cada saída representa uma operação de retirada de unidades do estoque, podend
 
 ## Chave estrangeira
 
-| Campo | Tipo | Descrição |
-|---|---|---|
-| `productId` | Int | Chave estrangeira que identifica o produto relacionado. |
+| Campo       | Tipo | Descrição                                               |
+| ----------- | ---- | ------------------------------------------------------- |
+| `productId` | Int  | Chave estrangeira que identifica o produto relacionado. |
 
 ## Informações da saída
 
-| Campo | Tipo | Descrição |
-|---|---|---|
-| `quantity` | Int | Quantidade de unidades retiradas. |
+| Campo       | Tipo     | Descrição                            |
+| ----------- | -------- | ------------------------------------ |
+| `quantity`  | Int      | Quantidade de unidades retiradas.    |
 | `createdAt` | DateTime | Data e horário do registro da saída. |
 
 ## Model StockExit
-  id        Int      @id @default(autoincrement())
-  quantity  Int
 
-  productId Int
-  product   Product  @relation(fields: [productId], references: [id])
+id Int @id @default(autoincrement())
+quantity Int
 
-  createdAt DateTime @default(now())
+productId Int
+product Product @relation(fields: [productId], references: [id])
 
+createdAt DateTime @default(now())
 
 ## Regras de negócio
 

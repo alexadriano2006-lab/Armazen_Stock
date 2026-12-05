@@ -10,38 +10,37 @@ A entidade não armazena diretamente a quantidade disponível, pois o saldo ser�
 
 ## Propriedades
 
-| Campo | Tipo | Obrigatório | Descrição |
-|---|---|---|---|
-| `id` | Int | Sim | Identificador único e autoincrementável do produto. |
-| `name` | String | Sim | Nome ou descrição do produto. |
-| `barcode` | String | Não | Código de barras utilizado na etiqueta do produto. |
-| `weight` | Decimal | Não | Peso do produto, expresso em quilogramas (kg). |
-| `sku` | String | Sim | Código interno único utilizado para identificar o produto. |
-| `eanGtin` | String | Não | Código comercial de identificação do produto (EAN/GTIN). |
-| `costPrice` | Decimal | Sim | Preço de custo de referência do produto. |
-| `salePrice` | Decimal | Sim | Preço definido para comercialização do produto. |
-| `isPerishable` | Boolean | Sim | Indica se o produto possui características perecíveis. |
-| `createdAt` | DateTime | Sim | Data e horário de criação do registro. |
-| `updatedAt` | DateTime | Sim | Data e horário da última atualização do registro. |
+| Campo          | Tipo     | Obrigatório | Descrição                                                  |
+| -------------- | -------- | ----------- | ---------------------------------------------------------- |
+| `id`           | Int      | Sim         | Identificador único e autoincrementável do produto.        |
+| `name`         | String   | Sim         | Nome ou descrição do produto.                              |
+| `barcode`      | String   | Não         | Código de barras utilizado na etiqueta do produto.         |
+| `weight`       | Decimal  | Não         | Peso do produto, expresso em quilogramas (kg).             |
+| `sku`          | String   | Sim         | Código interno único utilizado para identificar o produto. |
+| `eanGtin`      | String   | Não         | Código comercial de identificação do produto (EAN/GTIN).   |
+| `costPrice`    | Decimal  | Sim         | Preço de custo de referência do produto.                   |
+| `salePrice`    | Decimal  | Sim         | Preço definido para comercialização do produto.            |
+| `isPerishable` | Boolean  | Sim         | Indica se o produto possui características perecíveis.     |
+| `createdAt`    | DateTime | Sim         | Data e horário de criação do registro.                     |
+| `updatedAt`    | DateTime | Sim         | Data e horário da última atualização do registro.          |
 
-## Model Product 
+## Model Product
 
-  id           Int      @id @default(autoincrement())
-  name         String
-  barcode      String?  @unique
-  weight       Decimal? @db.Decimal(10, 3)
-  sku          String   @unique
-  eanGtin      String?  @unique
-  costPrice    Decimal  @db.Decimal(10, 2)
-  salePrice    Decimal  @db.Decimal(10, 2)
-  isPerishable Boolean  @default(false)
+id Int @id @default(autoincrement())
+name String
+barcode String? @unique
+weight Decimal? @db.Decimal(10, 3)
+sku String @unique
+eanGtin String? @unique
+costPrice Decimal @db.Decimal(10, 2)
+salePrice Decimal @db.Decimal(10, 2)
+isPerishable Boolean @default(false)
 
-  entries      StockEntry[]
-  exits        StockExit[]
+entries StockEntry[]
+exits StockExit[]
 
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-
+createdAt DateTime @default(now())
+updatedAt DateTime @updatedAt
 
 ## Regras de negócio
 

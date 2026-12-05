@@ -10,17 +10,17 @@ Também são armazenadas informações sobre a origem do cadastro, situação da
 
 ## Atributos
 
-| Campo | Tipo Prisma | Obrigatório | Descrição |
-|---|---|---|---|
-| id | Int | Sim | Identificador único, gerado automaticamente por autoincremento. |
-| name | String | Sim | Nome completo do usuário. |
-| email | String | Sim | Endereço de e-mail único, utilizado para identificação e autenticação. |
-| password | String | Sim | Hash bcrypt da senha. A senha original nunca deve ser armazenada. |
-| role | Role | Sim | Perfil de acesso responsável por determinar as permissões do usuário. |
-| status | Boolean | Sim | Indica se a conta está ativa ou inativa. |
-| registrationSource | RegistrationSource | Sim | Identifica a origem do cadastro. |
-| createdAt | DateTime | Sim | Data e horário de criação do registro. |
-| updatedAt | DateTime | Sim | Data e horário da última atualização do registro. |
+| Campo              | Tipo Prisma        | Obrigatório | Descrição                                                              |
+| ------------------ | ------------------ | ----------- | ---------------------------------------------------------------------- |
+| id                 | Int                | Sim         | Identificador único, gerado automaticamente por autoincremento.        |
+| name               | String             | Sim         | Nome completo do usuário.                                              |
+| email              | String             | Sim         | Endereço de e-mail único, utilizado para identificação e autenticação. |
+| password           | String             | Sim         | Hash bcrypt da senha. A senha original nunca deve ser armazenada.      |
+| role               | Role               | Sim         | Perfil de acesso responsável por determinar as permissões do usuário.  |
+| status             | Boolean            | Sim         | Indica se a conta está ativa ou inativa.                               |
+| registrationSource | RegistrationSource | Sim         | Identifica a origem do cadastro.                                       |
+| createdAt          | DateTime           | Sim         | Data e horário de criação do registro.                                 |
+| updatedAt          | DateTime           | Sim         | Data e horário da última atualização do registro.                      |
 
 ## Enumerações
 
@@ -67,6 +67,7 @@ model User {
 ## Regras de negócio
 
 ### Cadastro
+
 - O sistema permitirá o autocadastro de usuários.
 - O perfil padrão do autocadastro será `OPERATOR`, definido exclusivamente pelo backend.
 - O usuário não poderá definir ou alterar seu próprio perfil de acesso.
@@ -75,18 +76,21 @@ model User {
 - Não será permitido cadastrar dois usuários com o mesmo e-mail.
 
 ### Segurança
+
 - As senhas deverão ser processadas com bcrypt antes da persistência.
 - Somente o hash da senha poderá ser armazenado no banco de dados.
 - O campo `password` nunca deverá ser incluído nas respostas públicas da API.
 - A comparação das credenciais deverá utilizar `bcrypt.compare()` durante a autenticação.
 
 ### Controle de acesso
+
 - O campo `role` determinará as permissões de cada usuário.
 - O backend deverá verificar as permissões antes de executar operações restritas.
 - Usuários inativos não poderão realizar autenticação.
 - Alterações de perfil deverão ser restritas a usuários autorizados.
 
 ### Gerenciamento da conta
+
 - O campo `status` permitirá ativar ou inativar contas sem excluir seus registros.
 - A inativação deverá preservar os dados e relacionamentos associados ao usuário.
 - A exclusão definitiva não será disponibilizada como operação padrão.

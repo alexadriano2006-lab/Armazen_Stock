@@ -2,16 +2,18 @@
 
 ## Stack
 
-  Tecnologia     Responsabilidade
-  -------------- ------------------
-  Node.js        Runtime
-  TypeScript     Tipagem estática
-  Express        API REST
-  PostgreSQL     Persistência
-  Prisma ORM     Acesso ao banco
-  Zod            Validação
-  jsonwebtoken   JWT
-  bcrypt         Hash de senhas
+Tecnologia Responsabilidade
+
+---
+
+Node.js Runtime
+TypeScript Tipagem estática
+Express API REST
+PostgreSQL Persistência
+Prisma ORM Acesso ao banco
+Zod Validação
+jsonwebtoken JWT
+bcrypt Hash de senhas
 
 ## Arquitetura em camadas
 
@@ -46,7 +48,7 @@ por perfil e tratamento de erros.
 
 ## Estrutura inicial sugerida
 
-``` text
+```text
 backend/
 ├── prisma/
 │   └── schema.prisma
@@ -84,13 +86,15 @@ O retorno percorre as camadas de volta até o cliente.
 
 Configuração inicial planejada:
 
-  Item            Definição
-  --------------- ----------------
-  Biblioteca      `jsonwebtoken`
-  Algoritmo       HS256
-  Access Token    15 minutos
-  Refresh Token   7 dias
-  Hash de senha   bcrypt
+Item Definição
+
+---
+
+Biblioteca `jsonwebtoken`
+Algoritmo HS256
+Access Token 15 minutos
+Refresh Token 7 dias
+Hash de senha bcrypt
 
 O Refresh Token deverá ser persistido de forma segura, permitir rotação
 e revogação. A estratégia de armazenamento deverá considerar o tipo de
@@ -98,15 +102,15 @@ cliente que consumirá a API.
 
 ## Padrões de desenvolvimento
 
--   Manter regras de negócio nos Services.
--   Evitar acesso direto ao Prisma nos Controllers.
--   Centralizar consultas ao banco nos Repositories.
--   Validar entradas com Zod.
--   Não retornar hashes de senha.
--   Utilizar variáveis de ambiente para credenciais e segredos.
--   Versionar alterações de banco com migrations.
--   Padronizar respostas e tratamento de erros.
--   Criar testes para regras de negócio e autorização.
+- Manter regras de negócio nos Services.
+- Evitar acesso direto ao Prisma nos Controllers.
+- Centralizar consultas ao banco nos Repositories.
+- Validar entradas com Zod.
+- Não retornar hashes de senha.
+- Utilizar variáveis de ambiente para credenciais e segredos.
+- Versionar alterações de banco com migrations.
+- Padronizar respostas e tratamento de erros.
+- Criar testes para regras de negócio e autorização.
 
 ## Etapas de implementação
 

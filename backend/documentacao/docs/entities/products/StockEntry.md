@@ -15,32 +15,31 @@ Cada entrada representa uma operação de recebimento, registrando a quantidade 
 
 ## Chave estrangeira
 
-| Campo | Tipo | Descrição |
-|---|---|---|
-| `productId` | Int | Chave estrangeira que identifica o produto relacionado. |
+| Campo       | Tipo | Descrição                                               |
+| ----------- | ---- | ------------------------------------------------------- |
+| `productId` | Int  | Chave estrangeira que identifica o produto relacionado. |
 
 ## Informações da entrada
 
-| Campo | Tipo | Descrição |
-|---|---|---|
-| `quantity` | Int | Quantidade de unidades recebidas. |
-| `costPrice` | Decimal | Custo unitário praticado na aquisição. |
-| `lotCode` | String | Código de identificação do lote, quando aplicável. |
-| `expiresAt` | DateTime | Data de validade do lote, quando aplicável. |
+| Campo       | Tipo     | Descrição                                          |
+| ----------- | -------- | -------------------------------------------------- |
+| `quantity`  | Int      | Quantidade de unidades recebidas.                  |
+| `costPrice` | Decimal  | Custo unitário praticado na aquisição.             |
+| `lotCode`   | String   | Código de identificação do lote, quando aplicável. |
+| `expiresAt` | DateTime | Data de validade do lote, quando aplicável.        |
 
-## Model StockEntry 
+## Model StockEntry
 
-  id        Int      @id @default(autoincrement())
-  quantity  Int
-  costPrice Decimal  @db.Decimal(10, 2)
-  lotCode   String?
-  expiresAt DateTime?
+id Int @id @default(autoincrement())
+quantity Int
+costPrice Decimal @db.Decimal(10, 2)
+lotCode String?
+expiresAt DateTime?
 
-  productId Int
-  product   Product  @relation(fields: [productId], references: [id])
+productId Int
+product Product @relation(fields: [productId], references: [id])
 
-  createdAt DateTime @default(now())
-
+createdAt DateTime @default(now())
 
 ## Regras de negócio
 

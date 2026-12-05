@@ -4,22 +4,22 @@ Esta seção apresenta os requisitos e procedimentos necessários para configura
 
 ### 1. Tecnologias e ferramentas
 
-| Tecnologia | Versão / Ambiente | Responsabilidade |
-|---|---|---|
-| Node.js | 24.21.0 | Ambiente de execução JavaScript |
-| TypeScript | 5.9.3 | Tipagem estática e desenvolvimento |
-| Express | 5.3.0 | Framework HTTP para construção da API REST |
-| Prisma ORM | 7.10.1 | Mapeamento de dados e migrations |
-| Prisma Client | 7.10.1 | Consultas e operações com o banco |
-| PostgreSQL | Gerenciado pelo Neon | Banco de dados relacional |
-| Neon | Cloud — São Paulo | Hospedagem do PostgreSQL |
-| Zod | 4.6.7 | Validação de dados e schemas |
-| dotenv | Dependência do projeto | Carregamento de variáveis de ambiente |
-| pg | 8.23.1 | Driver PostgreSQL |
-| @prisma/adapter-pg | 7.10.1 | Integração entre Prisma Client e PostgreSQL |
-| Prettier | Configurado no projeto | Padronização da formatação |
-| Git e GitHub | Controle de versão | Histórico, branches e colaboração |
-| VS Code | Ambiente de desenvolvimento | Edição e depuração |
+| Tecnologia         | Versão / Ambiente           | Responsabilidade                            |
+| ------------------ | --------------------------- | ------------------------------------------- |
+| Node.js            | 24.21.0                     | Ambiente de execução JavaScript             |
+| TypeScript         | 5.9.3                       | Tipagem estática e desenvolvimento          |
+| Express            | 5.3.0                       | Framework HTTP para construção da API REST  |
+| Prisma ORM         | 7.10.1                      | Mapeamento de dados e migrations            |
+| Prisma Client      | 7.10.1                      | Consultas e operações com o banco           |
+| PostgreSQL         | Gerenciado pelo Neon        | Banco de dados relacional                   |
+| Neon               | Cloud — São Paulo           | Hospedagem do PostgreSQL                    |
+| Zod                | 4.6.7                       | Validação de dados e schemas                |
+| dotenv             | Dependência do projeto      | Carregamento de variáveis de ambiente       |
+| pg                 | 8.23.1                      | Driver PostgreSQL                           |
+| @prisma/adapter-pg | 7.10.1                      | Integração entre Prisma Client e PostgreSQL |
+| Prettier           | Configurado no projeto      | Padronização da formatação                  |
+| Git e GitHub       | Controle de versão          | Histórico, branches e colaboração           |
+| VS Code            | Ambiente de desenvolvimento | Edição e depuração                          |
 
 As versões devem ser conferidas no `backend/package.json`, que é a referência oficial das dependências instaladas.
 
@@ -155,18 +155,18 @@ npx prisma init
 Na raiz do backend, utilize o arquivo `prisma7.config.ts`:
 
 ```typescript
-import "dotenv/config";
-import { defineConfig, env } from "prisma/config";
+import 'dotenv/config';
+import { defineConfig, env } from 'prisma/config';
 
 export default defineConfig({
-  schema: "prisma/schema.prisma",
+  schema: 'prisma/schema.prisma',
 
   migrations: {
-    path: "prisma/migrations",
+    path: 'prisma/migrations',
   },
 
   datasource: {
-    url: env("DIRECT_URL"),
+    url: env('DIRECT_URL'),
   },
 });
 ```
@@ -199,9 +199,9 @@ O Prisma 7 exige um driver adapter para estabelecer a conexão com o banco de da
 Exemplo de inicialização do cliente:
 
 ```typescript
-import "dotenv/config";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "../generated/prisma/client";
+import 'dotenv/config';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient } from '../generated/prisma/client';
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL!,
@@ -290,9 +290,9 @@ backend/
 │   ├── database/
 │   ├── middlewares/
 │   ├── utils/
-│   ├── 
-│   └── server.ts 
-│      
+│   ├──
+│   └── server.ts
+│
 │
 ├── .env
 ├── .env.example
@@ -328,10 +328,10 @@ O sistema utilizará JSON Web Token (JWT) para autenticação dos usuários e co
 
 A implementação será baseada em dois tipos de tokens:
 
-| Token | Validade | Responsabilidade |
-|---|---|---|
-| Access Token | 15 minutos | Autorizar requisições aos endpoints protegidos |
-| Refresh Token | 7 dias | Renovar o Access Token sem exigir novo login |
+| Token         | Validade   | Responsabilidade                               |
+| ------------- | ---------- | ---------------------------------------------- |
+| Access Token  | 15 minutos | Autorizar requisições aos endpoints protegidos |
+| Refresh Token | 7 dias     | Renovar o Access Token sem exigir novo login   |
 
 #### 12.1. Dependências
 
@@ -403,6 +403,7 @@ Não armazenar senhas, hashes ou informações sensíveis no payload.
 A proteção das rotas será dividida em duas responsabilidades:
 
 **Authenticate:**
+
 - Receber o token enviado no cabeçalho Authorization.
 - Validar assinatura e expiração.
 - Identificar o usuário pelo identificador presente no token.
@@ -410,6 +411,7 @@ A proteção das rotas será dividida em duas responsabilidades:
 - Bloquear requisições não autenticadas.
 
 **Authorize:**
+
 - Verificar o perfil do usuário autenticado.
 - Permitir ou bloquear o acesso conforme as permissões definidas.
 - Impedir que usuários OPERATORS acessem recursos exclusivos de ADMIN.
@@ -417,12 +419,7 @@ A proteção das rotas será dividida em duas responsabilidades:
 Exemplo de utilização:
 
 ```typescript
-router.get(
-  "/users",
-  authenticate,
-  authorize("ADMIN"),
-  userController.list
-);
+router.get('/users', authenticate, authorize('ADMIN'), userController.list);
 ```
 
 #### 12.6. Refresh Token e controle de sessão
@@ -442,12 +439,12 @@ O armazenamento deverá utilizar hash do Refresh Token, evitando persistir seu v
 
 #### 12.7. Endpoints de autenticação
 
-| Método | Endpoint | Descrição | Acesso |
-|---|---|---|---|
-| POST | `/auth/login` | Autenticação do usuário | Público |
-| POST | `/auth/refresh` | Renovação dos tokens | Refresh Token |
-| POST | `/auth/logout` | Encerramento da sessão | Autenticado |
-| GET | `/auth/me` | Consulta dos dados do usuário autenticado | Autenticado |
+| Método | Endpoint        | Descrição                                 | Acesso        |
+| ------ | --------------- | ----------------------------------------- | ------------- |
+| POST   | `/auth/login`   | Autenticação do usuário                   | Público       |
+| POST   | `/auth/refresh` | Renovação dos tokens                      | Refresh Token |
+| POST   | `/auth/logout`  | Encerramento da sessão                    | Autenticado   |
+| GET    | `/auth/me`      | Consulta dos dados do usuário autenticado | Autenticado   |
 
 #### 12.8. Regras de segurança
 

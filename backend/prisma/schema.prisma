@@ -1,5 +1,5 @@
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../src/generated/prisma"
 }
 
@@ -56,7 +56,6 @@ model User {
   ultimoLogin        DateTime?
   createdAt          DateTime           @default(now())
   updatedAt          DateTime           @updatedAt
-<<<<<<< HEAD
 }
 
 // PRODUCTS MODULE 
@@ -102,77 +101,3 @@ model StockExit {
 
   createdAt DateTime @default(now())
 }
-=======
-
-  perfil        Perfil?            @relation(fields: [perfilId], references: [id])
-  excecoes      UsuarioPermissao[]
-  movimentacoes Movimentacao[]
-}
-
-// --- MODELOS DE ACESSO GRANULAR (RBAC) ---
-
-model Permissao {
-  id        Int     @id @default(autoincrement())
-  recurso   Recurso
-  acao      Acao
-  descricao String
-
-  perfis   PerfilPermissao[]
-  usuarios UsuarioPermissao[]
-
-  @@unique([recurso, acao])
-}
-
-model Perfil {
-  id        Int    @id @default(autoincrement())
-  nome      String @unique
-  descricao String
-
-  permissoes PerfilPermissao[]
-  usuarios   User[]
-}
-
-model PerfilPermissao {
-  perfilId    Int
-  permissaoId Int
-
-  perfil    Perfil    @relation(fields: [perfilId], references: [id], onDelete: Cascade)
-  permissao Permissao @relation(fields: [permissaoId], references: [id], onDelete: Cascade)
-
-  @@id([perfilId, permissaoId])
-}
-
-model UsuarioPermissao {
-  userId      Int
-  permissaoId Int
-  concedida   Boolean
-
-  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  permissao Permissao @relation(fields: [permissaoId], references: [id], onDelete: Cascade)
-
-  @@id([userId, permissaoId])
-}
-
-// --- MODELOS DE CONTROLE DE ESTOQUE ---
-
-model Produto {
-  id              Int    @id @default(autoincrement())
-  nome            String
-  sku             String @unique
-  quantidadeAtual Int    @default(0)
-
-  movimentacoes Movimentacao[]
-}
-
-model Movimentacao {
-  id               Int              @id @default(autoincrement())
-  userId           Int
-  produtoId        Int
-  tipo             TipoMovimentacao
-  quantidade       Int
-  dataMovimentacao DateTime         @default(now())
-
-  user    User    @relation(fields: [userId], references: [id])
-  produto Produto @relation(fields: [produtoId], references: [id])
-}
->>>>>>> origin/main
