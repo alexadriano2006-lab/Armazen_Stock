@@ -1,5 +1,5 @@
-import type { Request, Response } from 'express';
-import { servicePerfil } from './service.js';
+import type { Request, Response } from "express";
+import { servicePerfil } from "./service.js";
 
 export class PerfilController {
   private perfilService = new servicePerfil();

@@ -7,9 +7,8 @@ export const createUserSchema = z.object({
   role: z.enum(["ADMIN", "OPERATOR"]),
 });
 
-
 export const updateUserSchema = createUserSchema.partial();
 
-export type CreateUserInput = z.infer<typeof createUserSchema>
+export type CreateUserInput = z.infer<typeof createUserSchema>;
 
-export type UpdateUserInput = z.infer<typeof updateUserSchema>
+export type UpdateUserInput = z.infer<typeof updateUserSchema>;

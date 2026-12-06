@@ -1,18 +1,74 @@
-import { prisma } from '../../config/database.js';
+
+import { prisma } from "../../config/database.js";
 
 export class ProfileRepository {
-  async criarPerfil(nome: string, descricao: string, permissoes: number[]) {
-    return prisma.perfil.create({
-      data: {
-        nome,
-        descricao,
+  async buscarPorId(id: number) {
+    return prisma.perfil.findUnique({
+      where: { id },
+    });
+  }
 
+  async buscarPorNome(nome: string) {
+    return prisma.perfil.findUnique({
+      where: { nome },
+    });
+  }
+
+  async listarTodos() {
+    return prisma.perfil.findMany({
+      orderBy: { nome: "asc" },
+      include: {
         permissoes: {
-          create: permissoes.map((permissaoId) => ({
+          include: {
+            permissao: true,
+          },
+        },
+      },
+    });
+  }
+
+  async buscarPermissoesPorIds(ids: number[]) {
+    return prisma.permissao.findMany({
+      where: {
+        id: { in: ids },
+      },
+    });
+  }
+
+  async criar(dados: {
+    nome: string;
+    descricao: string;
+  }) {
+    return prisma.perfil.create({
+      data: dados,
+    });
+  }
+
+  async atualizar(
+    id: number,
+    dados: {
+      nome?: string;
+      descricao?: string;
+    },
+  ) {
+    return prisma.perfil.update({
+      where: { id },
+      data: dados,
+    });
+  }
+
+  async definirPermissoes(
+    perfilId: number,
+    permissaoIds: number[],
+  ) {
+    return prisma.perfil.update({
+      where: { id: perfilId },
+      data: {
+        permissoes: {
+          deleteMany: {},
+          create: permissaoIds.map((permissaoId) => ({
             permissao: {
-              connect: {
-                id: permissaoId,
-              },
+              connect: { id: permissaoId },
             },
           })),
         },
@@ -27,32 +83,9 @@ export class ProfileRepository {
     });
   }
 
-  async buscarPermissoesPorIds(permissoes: number[]) {
-    return prisma.permissao.findMany({
-      where: {
-        id: {
-          in: permissoes,
-        },
-      },
-    });
-  }
-
-  async consultarPerfilExistente(nome: string) {
-    return await prisma.perfil.findUnique({
-      where: {
-        nome: nome,
-      },
-      include: {
-        permissoes: true,
-      },
-    });
-  }
-
-  async buscarPerfilPorId(perfilId: number) {
-    return prisma.perfil.findUnique({
-      where: {
-        id: perfilId,
-      },
+  async deletar(id: number) {
+    return prisma.perfil.delete({
+      where: { id },
     });
   }
 }

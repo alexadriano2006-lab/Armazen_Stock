@@ -9,4 +9,13 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
+export type * from './models/Product.js'
+export type * from './models/StockEntry.js'
+export type * from './models/StockExit.js'
+export type * from './models/Permissao.js'
+export type * from './models/Perfil.js'
+export type * from './models/PerfilPermissao.js'
+export type * from './models/UsuarioPermissao.js'
+export type * from './models/Produto.js'
+export type * from './models/Movimentacao.js'
 export type * from './commonInputTypes.js'

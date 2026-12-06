@@ -46,3 +46,48 @@ export { Prisma }
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Product
+ * 
+ */
+export type Product = Prisma.ProductModel
+/**
+ * Model StockEntry
+ * 
+ */
+export type StockEntry = Prisma.StockEntryModel
+/**
+ * Model StockExit
+ * 
+ */
+export type StockExit = Prisma.StockExitModel
+/**
+ * Model Permissao
+ * 
+ */
+export type Permissao = Prisma.PermissaoModel
+/**
+ * Model Perfil
+ * 
+ */
+export type Perfil = Prisma.PerfilModel
+/**
+ * Model PerfilPermissao
+ * 
+ */
+export type PerfilPermissao = Prisma.PerfilPermissaoModel
+/**
+ * Model UsuarioPermissao
+ * 
+ */
+export type UsuarioPermissao = Prisma.UsuarioPermissaoModel
+/**
+ * Model Produto
+ * 
+ */
+export type Produto = Prisma.ProdutoModel
+/**
+ * Model Movimentacao
+ * 
+ */
+export type Movimentacao = Prisma.MovimentacaoModel

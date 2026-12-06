@@ -1,15 +1,15 @@
-import { prisma } from '../../src/config/database.js';
-import { permissionsSeed } from './permissions.seed.js';
+import { prisma } from "../../src/config/database.js";
+import { permissionsSeed } from "./permissions.seed.js";
 
 async function main() {
   await permissionsSeed();
 
-  console.log('Seeds executados com sucesso!');
+  console.log("Seeds executados com sucesso!");
 }
 
 main()
   .catch((error) => {
-    console.error('Erro ao executar seeds:', error);
+    console.error("Erro ao executar seeds:", error);
     process.exitCode = 1;
   })
   .finally(async () => {

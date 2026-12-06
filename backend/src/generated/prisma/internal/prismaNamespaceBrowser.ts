@@ -51,7 +51,16 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User'
+  User: 'User',
+  Product: 'Product',
+  StockEntry: 'StockEntry',
+  StockExit: 'StockExit',
+  Permissao: 'Permissao',
+  Perfil: 'Perfil',
+  PerfilPermissao: 'PerfilPermissao',
+  UsuarioPermissao: 'UsuarioPermissao',
+  Produto: 'Produto',
+  Movimentacao: 'Movimentacao'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -78,11 +87,111 @@ export const UserScalarFieldEnum = {
   role: 'role',
   status: 'status',
   registrationSource: 'registrationSource',
+  perfilId: 'perfilId',
+  ultimoLogin: 'ultimoLogin',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const ProductScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  barcode: 'barcode',
+  weight: 'weight',
+  sku: 'sku',
+  eanGtin: 'eanGtin',
+  costPrice: 'costPrice',
+  salePrice: 'salePrice',
+  isPerishable: 'isPerishable',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const StockEntryScalarFieldEnum = {
+  id: 'id',
+  quantity: 'quantity',
+  costPrice: 'costPrice',
+  lotCode: 'lotCode',
+  expiresAt: 'expiresAt',
+  productId: 'productId',
+  createdAt: 'createdAt'
+} as const
+
+export type StockEntryScalarFieldEnum = (typeof StockEntryScalarFieldEnum)[keyof typeof StockEntryScalarFieldEnum]
+
+
+export const StockExitScalarFieldEnum = {
+  id: 'id',
+  quantity: 'quantity',
+  productId: 'productId',
+  createdAt: 'createdAt'
+} as const
+
+export type StockExitScalarFieldEnum = (typeof StockExitScalarFieldEnum)[keyof typeof StockExitScalarFieldEnum]
+
+
+export const PermissaoScalarFieldEnum = {
+  id: 'id',
+  recurso: 'recurso',
+  acao: 'acao',
+  descricao: 'descricao'
+} as const
+
+export type PermissaoScalarFieldEnum = (typeof PermissaoScalarFieldEnum)[keyof typeof PermissaoScalarFieldEnum]
+
+
+export const PerfilScalarFieldEnum = {
+  id: 'id',
+  nome: 'nome',
+  descricao: 'descricao'
+} as const
+
+export type PerfilScalarFieldEnum = (typeof PerfilScalarFieldEnum)[keyof typeof PerfilScalarFieldEnum]
+
+
+export const PerfilPermissaoScalarFieldEnum = {
+  perfilId: 'perfilId',
+  permissaoId: 'permissaoId'
+} as const
+
+export type PerfilPermissaoScalarFieldEnum = (typeof PerfilPermissaoScalarFieldEnum)[keyof typeof PerfilPermissaoScalarFieldEnum]
+
+
+export const UsuarioPermissaoScalarFieldEnum = {
+  userId: 'userId',
+  permissaoId: 'permissaoId',
+  concedida: 'concedida'
+} as const
+
+export type UsuarioPermissaoScalarFieldEnum = (typeof UsuarioPermissaoScalarFieldEnum)[keyof typeof UsuarioPermissaoScalarFieldEnum]
+
+
+export const ProdutoScalarFieldEnum = {
+  id: 'id',
+  nome: 'nome',
+  sku: 'sku',
+  quantidadeAtual: 'quantidadeAtual'
+} as const
+
+export type ProdutoScalarFieldEnum = (typeof ProdutoScalarFieldEnum)[keyof typeof ProdutoScalarFieldEnum]
+
+
+export const MovimentacaoScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  produtoId: 'produtoId',
+  tipo: 'tipo',
+  quantidade: 'quantidade',
+  dataMovimentacao: 'dataMovimentacao'
+} as const
+
+export type MovimentacaoScalarFieldEnum = (typeof MovimentacaoScalarFieldEnum)[keyof typeof MovimentacaoScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -99,4 +208,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

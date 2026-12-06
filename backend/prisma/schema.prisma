@@ -1,5 +1,5 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
 
@@ -56,10 +56,13 @@ model User {
   ultimoLogin        DateTime?
   createdAt          DateTime           @default(now())
   updatedAt          DateTime           @updatedAt
+
+  perfil        Perfil?            @relation(fields: [perfilId], references: [id])
+  excecoes      UsuarioPermissao[]
+  movimentacoes Movimentacao[]
 }
 
-// PRODUCTS MODULE 
-
+// PRODUCTS MODULE
 
 model Product {
   id           Int      @id @default(autoincrement())
@@ -72,32 +75,99 @@ model Product {
   salePrice    Decimal  @db.Decimal(10, 2)
   isPerishable Boolean  @default(false)
 
-  entries      StockEntry[]
-  exits        StockExit[]
+  entries StockEntry[]
+  exits   StockExit[]
 
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model StockEntry {
-  id        Int      @id @default(autoincrement())
+  id        Int       @id @default(autoincrement())
   quantity  Int
-  costPrice Decimal  @db.Decimal(10, 2)
+  costPrice Decimal   @db.Decimal(10, 2)
   lotCode   String?
   expiresAt DateTime?
 
   productId Int
-  product   Product  @relation(fields: [productId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
 
   createdAt DateTime @default(now())
 }
 
 model StockExit {
-  id        Int      @id @default(autoincrement())
-  quantity  Int
+  id       Int @id @default(autoincrement())
+  quantity Int
 
   productId Int
-  product   Product  @relation(fields: [productId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
 
   createdAt DateTime @default(now())
+}
+
+// --- MODELOS DE ACESSO GRANULAR (RBAC) ---
+
+model Permissao {
+  id        Int     @id @default(autoincrement())
+  recurso   Recurso
+  acao      Acao
+  descricao String
+
+  perfis   PerfilPermissao[]
+  usuarios UsuarioPermissao[]
+
+  @@unique([recurso, acao])
+}
+
+model Perfil {
+  id        Int    @id @default(autoincrement())
+  nome      String @unique
+  descricao String
+
+  permissoes PerfilPermissao[]
+  usuarios   User[]
+}
+
+model PerfilPermissao {
+  perfilId    Int
+  permissaoId Int
+
+  perfil    Perfil    @relation(fields: [perfilId], references: [id], onDelete: Cascade)
+  permissao Permissao @relation(fields: [permissaoId], references: [id], onDelete: Cascade)
+
+  @@id([perfilId, permissaoId])
+}
+
+model UsuarioPermissao {
+  userId      Int
+  permissaoId Int
+  concedida   Boolean
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  permissao Permissao @relation(fields: [permissaoId], references: [id], onDelete: Cascade)
+
+  @@id([userId, permissaoId])
+}
+
+// --- MODELOS DE CONTROLE DE ESTOQUE ---
+
+model Produto {
+  id              Int    @id @default(autoincrement())
+  nome            String
+  sku             String @unique
+  quantidadeAtual Int    @default(0)
+
+  movimentacoes Movimentacao[]
+}
+
+model Movimentacao {
+  id               Int              @id @default(autoincrement())
+  userId           Int
+  produtoId        Int
+  tipo             TipoMovimentacao
+  quantidade       Int
+  dataMovimentacao DateTime         @default(now())
+
+  user    User    @relation(fields: [userId], references: [id])
+  produto Produto @relation(fields: [produtoId], references: [id])
 }

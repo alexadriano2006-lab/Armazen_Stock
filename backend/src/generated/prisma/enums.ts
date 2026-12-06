@@ -23,3 +23,33 @@ export const RegistrationSource = {
 } as const
 
 export type RegistrationSource = (typeof RegistrationSource)[keyof typeof RegistrationSource]
+
+
+export const Recurso = {
+  PRODUTO: 'PRODUTO',
+  USUARIO: 'USUARIO',
+  PERFIL: 'PERFIL',
+  MOVIMENTACAO: 'MOVIMENTACAO'
+} as const
+
+export type Recurso = (typeof Recurso)[keyof typeof Recurso]
+
+
+export const Acao = {
+  CRIAR: 'CRIAR',
+  LER: 'LER',
+  ATUALIZAR: 'ATUALIZAR',
+  DELETAR: 'DELETAR',
+  ENTRADA_ESTOQUE: 'ENTRADA_ESTOQUE',
+  SAIDA_ESTOQUE: 'SAIDA_ESTOQUE'
+} as const
+
+export type Acao = (typeof Acao)[keyof typeof Acao]
+
+
+export const TipoMovimentacao = {
+  ENTRADA: 'ENTRADA',
+  SAIDA: 'SAIDA'
+} as const
+
+export type TipoMovimentacao = (typeof TipoMovimentacao)[keyof typeof TipoMovimentacao]

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const criarPerfilSchema = z.object({
   nome: z.string().min(1),

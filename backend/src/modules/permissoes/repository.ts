@@ -1,6 +1,6 @@
-import { number } from 'zod';
-import { prisma } from '../../config/database.js';
-import { Acao, Recurso } from '../../generated/prisma/client.js';
+import { number } from "zod";
+import { prisma } from "../../config/database.js";
+import { Acao, Recurso } from "../../generated/prisma/client.js";
 
 export class PermissionRepository {
   async buscarPermissao(recurso: Recurso, acao: Acao) {
@@ -36,7 +36,4 @@ export class PermissionRepository {
 
     return excecao;
   }
-
-
-
 }

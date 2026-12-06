@@ -11,7 +11,7 @@
     "target": "es2022",
     "types": ["node"],
 
-     //For nodejs:
+    //For nodejs:
     //"lib": ["esnext"],
     //"types": ["node"],
     //and npm install -D @types/node
@@ -41,10 +41,6 @@
     "moduleDetection": "force",
     "skipLibCheck": true
   },
-  "include": [
-  "src/**/*.ts",
-  "prisma.config.ts",
-],
+  "include": ["src/**/*.ts", "prisma.config.ts"],
   "exclude": ["node_modules", "dist"]
 }
-

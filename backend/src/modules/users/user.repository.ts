@@ -1,6 +1,6 @@
 import { prisma } from "../../config/database.js";
 import { type CreateUserInput, type UpdateUserInput } from "./user.schema.js";
-import { Role } from "../../generated/prisma/enums.js"
+import { Role } from "../../generated/prisma/enums.js";
 
 export const publicUserSelect = {
   id: true,
@@ -12,7 +12,6 @@ export const publicUserSelect = {
   createdAt: true,
   updatedAt: true,
 } as const;
- 
 
 export interface UpdateUserRepoData {
   name?: string;
@@ -21,74 +20,74 @@ export interface UpdateUserRepoData {
   role?: Role;
 }
 
-
-type CreateUserRepositoryInput = Omit<CreateUserInput, 'password'> & {
+type CreateUserRepositoryInput = Omit<CreateUserInput, "password"> & {
   passwordHash: string;
 };
 
-export async function createUser(data: CreateUserRepositoryInput) {
-  return prisma.user.create({
-    data: {
-      name: data.name,
-      email: data.email,
-      password: data.passwordHash,
-      ...(data.role !== undefined && { role: data.role }),
-    },
-    select: publicUserSelect
-  });
-}
-
-<<<<<<< HEAD
-type UpdateUserRepositoryInput = Omit<UpdateUserInput, 'password'> & {
+type UpdateUserRepositoryInput = Omit<UpdateUserInput, "password"> & {
   passwordHash?: string;
 };
 
+export class usersRepository {
+  async createUser(data: CreateUserRepositoryInput) {
+    return prisma.user.create({
+      data: {
+        name: data.name,
+        email: data.email,
+        password: data.passwordHash,
+        ...(data.role !== undefined && { role: data.role }),
+      },
+      select: publicUserSelect,
+    });
+  }
 
-export async function updateUserById(id: number, data: UpdateUserRepositoryInput) {
-  return prisma.user.update({
-    where: { id },
-    data: {
-      ...(data.name !== undefined && { name: data.name }),
-      ...(data.email !== undefined && { email: data.email }),
-      ...(data.passwordHash !== undefined && { password: data.passwordHash }),
-      ...(data.role !== undefined && { role: data.role }),
-    },
-    select: publicUserSelect,
-=======
+  async updateUserById(id: number, data: UpdateUserRepositoryInput) {
+    return prisma.user.update({
+      where: { id },
+      data: {
+        ...(data.name !== undefined && { name: data.name }),
+        ...(data.email !== undefined && { email: data.email }),
+        ...(data.passwordHash !== undefined && { password: data.passwordHash }),
+        ...(data.role !== undefined && { role: data.role }),
+      },
+      select: publicUserSelect,
+    });
+  }
 
-export async function updateUserById(id: number, data: UpdateUserRepoData) {
-  return prisma.user.update({
-    where: { id },
-    data,
->>>>>>> origin/main
-  });
-}
+  async deleteUserById(id: number) {
+    return await prisma.user.delete({
+      where: { id },
+    });
+  }
 
-
-export async function deleteUserById(id: number){
-  return await prisma.user.delete({
-    where: {id}
-  })
-}
-
-export async function findAllUsers(){
+  async findAllUsers() {
     return await prisma.user.findMany({
-        orderBy: { id: 'asc'},
-        select: publicUserSelect
-    })
-} 
+      orderBy: { id: "asc" },
+      select: publicUserSelect,
+    });
+  }
 
-export async function findUserById(id: number) {
-  return await prisma.user.findUnique({
-    where: { id },
-    select: publicUserSelect
+  async findUserById(id: number) {
+    return await prisma.user.findUnique({
+      where: { id },
+      select: publicUserSelect,
+    });
+  }
+
+  async findUserByEmail(email: string) {
+    return prisma.user.findUnique({
+      where: { email },
+      select: publicUserSelect,
+    });
+  }
+
+  async updateProfile(userId: number, perfilId: number | null) {
+  return prisma.user.update({
+    where: { id: userId },
+    data: { perfilId },
+    include: { perfil: true }, // Opcional: retorna os dados do perfil atualizado
   });
+ }
 }
 
-
-export async function findUserByEmail(email: string) {
-  return prisma.user.findUnique({
-    where: { email },
-    select: publicUserSelect
-  });
-}
+      

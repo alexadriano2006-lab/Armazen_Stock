@@ -1,19 +1,13 @@
-import {
-  type Request,
-  type Response,
-  type NextFunction,
-} from "express";
+import { type Request, type Response, type NextFunction } from "express";
 
 import { AppError } from "../errors/app-error.js";
-
 
 export function errorMiddleware(
   error: unknown,
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): void {
-
   console.error(error);
 
   if (res.headersSent) {

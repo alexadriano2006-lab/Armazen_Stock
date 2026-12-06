@@ -1,61 +1,90 @@
+
+import bcrypt from "bcrypt";
+
 import { AppError } from "../../shared/errors/app-error.js";
-import { createUser as CreateUserRepositoryInput, findUserByEmail , updateUserById , findAllUsers, findUserById, deleteUserById} from "./user.repository.js";
-import  type {CreateUserInput,  UpdateUserInput } from "./user.schema.js";
-import { error } from "node:console";
-import bcrypt from "bcrypt"
+import { usersRepository } from "./user.repository.js";
+import { ProfileRepository } from "../profile/repository.js";
 
+import type {
+  CreateUserInput,
+  UpdateUserInput,
+} from "./user.schema.js";
 
+export class userService {
+  private userRepository = new usersRepository();
+  private perfilRepository = new ProfileRepository();
 
-export async function registerUser(data: CreateUserInput){
-
-    const { password, ...userData } = data;
-    const SALT_ROUNDS = 12;
-
-   const passwordHash = await bcrypt.hash(data.password, SALT_ROUNDS);
-   const existingUser =  await findUserByEmail(data.email)
+  async registerUser(data: CreateUserInput) {
+    const existingUser = await this.userRepository.findUserByEmail(
+      data.email,
+    );
 
     if (existingUser) {
-    throw new AppError("e-mail ja cadastrado", 409);
-   }
-
-    return CreateUserRepositoryInput({...userData, passwordHash,});
-}
-
-export async function updateUser(id: number, data: UpdateUserInput) {
-  const existingUser = await findUserById(id);
-
-  if (!existingUser) {
-    throw new AppError("Usuário não encontrado.", 404);
-  }
-
-  if (data.email && data.email !== existingUser.email) {
-    const emailOwner = await findUserByEmail(data.email);
-
-    if (emailOwner) {
-      throw new AppError("e-mail ja cadastrado", 409);
-    }
-  }
-
-  return updateUserById(id, data);
-}
-
-
-export async function removeUser(id: number) {
-
-    const existingUser = await findUserById(id)
-    
-        if(!existingUser) {
-
-        throw new AppError("Usuario não encontrado", 409)
+      throw new AppError("E-mail já cadastrado", 409);
     }
 
-    return deleteUserById(id)
+    const SALT_ROUNDS = 12;
+    const passwordHash = await bcrypt.hash(data.password, SALT_ROUNDS);
+
+    const { password, ...userData } = data;
+
+    return this.userRepository.createUser({
+      ...userData,
+      passwordHash,
+    });
+  }
+
+  async updateUser(id: number, data: UpdateUserInput) {
+    const existingUser = await this.userRepository.findUserById(id);
+
+    if (!existingUser) {
+      throw new AppError("Usuário não encontrado", 404);
+    }
+
+    if (data.email && data.email !== existingUser.email) {
+      const emailOwner = await this.userRepository.findUserByEmail(
+        data.email,
+      );
+
+      if (emailOwner) {
+        throw new AppError("E-mail já cadastrado", 409);
+      }
+    }
+
+    return this.userRepository.updateUserById(id, data);
+  }
+
+  async removeUser(id: number) {
+    const existingUser = await this.userRepository.findUserById(id);
+
+    if (!existingUser) {
+      throw new AppError("Usuário não encontrado", 404);
+    }
+
+    return this.userRepository.deleteUserById(id);
+  }
+
+  async listAllUsers() {
+    return this.userRepository.findAllUsers();
+  }
+
+  async assignUserProfile(userId: number, perfilId: number | null) {
+    // Verifica se o usuário existe
+    const user = await this.userRepository.findUserById(userId);
+
+    if (!user) {
+      throw new AppError("Usuário não encontrado", 404);
+    }
+
+    // Verifica se o perfil existe, caso tenha sido informado
+    if (perfilId !== null) {
+      const perfil = await this.perfilRepository.buscarPorId(perfilId);
+
+      if (!perfil) {
+        throw new AppError("Perfil não encontrado", 404);
+      }
+    }
+
+    return this.userRepository.updateProfile(userId, perfilId);
+  }
 }
-
-
-export async function listAllUsers() {
-
-    return await findAllUsers();
-}
-
-

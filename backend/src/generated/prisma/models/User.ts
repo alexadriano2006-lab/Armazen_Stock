@@ -28,10 +28,12 @@ export type AggregateUser = {
 
 export type UserAvgAggregateOutputType = {
   id: number | null
+  perfilId: number | null
 }
 
 export type UserSumAggregateOutputType = {
   id: number | null
+  perfilId: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -42,6 +44,8 @@ export type UserMinAggregateOutputType = {
   role: $Enums.Role | null
   status: boolean | null
   registrationSource: $Enums.RegistrationSource | null
+  perfilId: number | null
+  ultimoLogin: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +58,8 @@ export type UserMaxAggregateOutputType = {
   role: $Enums.Role | null
   status: boolean | null
   registrationSource: $Enums.RegistrationSource | null
+  perfilId: number | null
+  ultimoLogin: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -66,6 +72,8 @@ export type UserCountAggregateOutputType = {
   role: number
   status: number
   registrationSource: number
+  perfilId: number
+  ultimoLogin: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,10 +82,12 @@ export type UserCountAggregateOutputType = {
 
 export type UserAvgAggregateInputType = {
   id?: true
+  perfilId?: true
 }
 
 export type UserSumAggregateInputType = {
   id?: true
+  perfilId?: true
 }
 
 export type UserMinAggregateInputType = {
@@ -88,6 +98,8 @@ export type UserMinAggregateInputType = {
   role?: true
   status?: true
   registrationSource?: true
+  perfilId?: true
+  ultimoLogin?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +112,8 @@ export type UserMaxAggregateInputType = {
   role?: true
   status?: true
   registrationSource?: true
+  perfilId?: true
+  ultimoLogin?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -112,6 +126,8 @@ export type UserCountAggregateInputType = {
   role?: true
   status?: true
   registrationSource?: true
+  perfilId?: true
+  ultimoLogin?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -211,6 +227,8 @@ export type UserGroupByOutputType = {
   role: $Enums.Role
   status: boolean
   registrationSource: $Enums.RegistrationSource
+  perfilId: number | null
+  ultimoLogin: Date | null
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -246,8 +264,13 @@ export type UserWhereInput = {
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   status?: Prisma.BoolFilter<"User"> | boolean
   registrationSource?: Prisma.EnumRegistrationSourceFilter<"User"> | $Enums.RegistrationSource
+  perfilId?: Prisma.IntNullableFilter<"User"> | number | null
+  ultimoLogin?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  perfil?: Prisma.XOR<Prisma.PerfilNullableScalarRelationFilter, Prisma.PerfilWhereInput> | null
+  excecoes?: Prisma.UsuarioPermissaoListRelationFilter
+  movimentacoes?: Prisma.MovimentacaoListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -258,8 +281,13 @@ export type UserOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   registrationSource?: Prisma.SortOrder
+  perfilId?: Prisma.SortOrderInput | Prisma.SortOrder
+  ultimoLogin?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  perfil?: Prisma.PerfilOrderByWithRelationInput
+  excecoes?: Prisma.UsuarioPermissaoOrderByRelationAggregateInput
+  movimentacoes?: Prisma.MovimentacaoOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -273,8 +301,13 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   status?: Prisma.BoolFilter<"User"> | boolean
   registrationSource?: Prisma.EnumRegistrationSourceFilter<"User"> | $Enums.RegistrationSource
+  perfilId?: Prisma.IntNullableFilter<"User"> | number | null
+  ultimoLogin?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  perfil?: Prisma.XOR<Prisma.PerfilNullableScalarRelationFilter, Prisma.PerfilWhereInput> | null
+  excecoes?: Prisma.UsuarioPermissaoListRelationFilter
+  movimentacoes?: Prisma.MovimentacaoListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -285,6 +318,8 @@ export type UserOrderByWithAggregationInput = {
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   registrationSource?: Prisma.SortOrder
+  perfilId?: Prisma.SortOrderInput | Prisma.SortOrder
+  ultimoLogin?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -305,6 +340,8 @@ export type UserScalarWhereWithAggregatesInput = {
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   status?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   registrationSource?: Prisma.EnumRegistrationSourceWithAggregatesFilter<"User"> | $Enums.RegistrationSource
+  perfilId?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
+  ultimoLogin?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -316,8 +353,12 @@ export type UserCreateInput = {
   role?: $Enums.Role
   status?: boolean
   registrationSource?: $Enums.RegistrationSource
+  ultimoLogin?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  perfil?: Prisma.PerfilCreateNestedOneWithoutUsuariosInput
+  excecoes?: Prisma.UsuarioPermissaoCreateNestedManyWithoutUserInput
+  movimentacoes?: Prisma.MovimentacaoCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -328,8 +369,12 @@ export type UserUncheckedCreateInput = {
   role?: $Enums.Role
   status?: boolean
   registrationSource?: $Enums.RegistrationSource
+  perfilId?: number | null
+  ultimoLogin?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  excecoes?: Prisma.UsuarioPermissaoUncheckedCreateNestedManyWithoutUserInput
+  movimentacoes?: Prisma.MovimentacaoUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -339,8 +384,12 @@ export type UserUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   registrationSource?: Prisma.EnumRegistrationSourceFieldUpdateOperationsInput | $Enums.RegistrationSource
+  ultimoLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  perfil?: Prisma.PerfilUpdateOneWithoutUsuariosNestedInput
+  excecoes?: Prisma.UsuarioPermissaoUpdateManyWithoutUserNestedInput
+  movimentacoes?: Prisma.MovimentacaoUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -351,8 +400,12 @@ export type UserUncheckedUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   registrationSource?: Prisma.EnumRegistrationSourceFieldUpdateOperationsInput | $Enums.RegistrationSource
+  perfilId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ultimoLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  excecoes?: Prisma.UsuarioPermissaoUncheckedUpdateManyWithoutUserNestedInput
+  movimentacoes?: Prisma.MovimentacaoUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -363,6 +416,8 @@ export type UserCreateManyInput = {
   role?: $Enums.Role
   status?: boolean
   registrationSource?: $Enums.RegistrationSource
+  perfilId?: number | null
+  ultimoLogin?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -374,6 +429,7 @@ export type UserUpdateManyMutationInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   registrationSource?: Prisma.EnumRegistrationSourceFieldUpdateOperationsInput | $Enums.RegistrationSource
+  ultimoLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -386,6 +442,8 @@ export type UserUncheckedUpdateManyInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   registrationSource?: Prisma.EnumRegistrationSourceFieldUpdateOperationsInput | $Enums.RegistrationSource
+  perfilId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ultimoLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -398,12 +456,15 @@ export type UserCountOrderByAggregateInput = {
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   registrationSource?: Prisma.SortOrder
+  perfilId?: Prisma.SortOrder
+  ultimoLogin?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type UserAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  perfilId?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -414,6 +475,8 @@ export type UserMaxOrderByAggregateInput = {
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   registrationSource?: Prisma.SortOrder
+  perfilId?: Prisma.SortOrder
+  ultimoLogin?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -426,12 +489,30 @@ export type UserMinOrderByAggregateInput = {
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   registrationSource?: Prisma.SortOrder
+  perfilId?: Prisma.SortOrder
+  ultimoLogin?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type UserSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  perfilId?: Prisma.SortOrder
+}
+
+export type UserListRelationFilter = {
+  every?: Prisma.UserWhereInput
+  some?: Prisma.UserWhereInput
+  none?: Prisma.UserWhereInput
+}
+
+export type UserOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -450,6 +531,10 @@ export type EnumRegistrationSourceFieldUpdateOperationsInput = {
   set?: $Enums.RegistrationSource
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
@@ -462,6 +547,397 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type UserCreateNestedManyWithoutPerfilInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPerfilInput, Prisma.UserUncheckedCreateWithoutPerfilInput> | Prisma.UserCreateWithoutPerfilInput[] | Prisma.UserUncheckedCreateWithoutPerfilInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPerfilInput | Prisma.UserCreateOrConnectWithoutPerfilInput[]
+  createMany?: Prisma.UserCreateManyPerfilInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUncheckedCreateNestedManyWithoutPerfilInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPerfilInput, Prisma.UserUncheckedCreateWithoutPerfilInput> | Prisma.UserCreateWithoutPerfilInput[] | Prisma.UserUncheckedCreateWithoutPerfilInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPerfilInput | Prisma.UserCreateOrConnectWithoutPerfilInput[]
+  createMany?: Prisma.UserCreateManyPerfilInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdateManyWithoutPerfilNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPerfilInput, Prisma.UserUncheckedCreateWithoutPerfilInput> | Prisma.UserCreateWithoutPerfilInput[] | Prisma.UserUncheckedCreateWithoutPerfilInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPerfilInput | Prisma.UserCreateOrConnectWithoutPerfilInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutPerfilInput | Prisma.UserUpsertWithWhereUniqueWithoutPerfilInput[]
+  createMany?: Prisma.UserCreateManyPerfilInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutPerfilInput | Prisma.UserUpdateWithWhereUniqueWithoutPerfilInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutPerfilInput | Prisma.UserUpdateManyWithWhereWithoutPerfilInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserUncheckedUpdateManyWithoutPerfilNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPerfilInput, Prisma.UserUncheckedCreateWithoutPerfilInput> | Prisma.UserCreateWithoutPerfilInput[] | Prisma.UserUncheckedCreateWithoutPerfilInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPerfilInput | Prisma.UserCreateOrConnectWithoutPerfilInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutPerfilInput | Prisma.UserUpsertWithWhereUniqueWithoutPerfilInput[]
+  createMany?: Prisma.UserCreateManyPerfilInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutPerfilInput | Prisma.UserUpdateWithWhereUniqueWithoutPerfilInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutPerfilInput | Prisma.UserUpdateManyWithWhereWithoutPerfilInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserCreateNestedOneWithoutExcecoesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExcecoesInput, Prisma.UserUncheckedCreateWithoutExcecoesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExcecoesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutExcecoesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExcecoesInput, Prisma.UserUncheckedCreateWithoutExcecoesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExcecoesInput
+  upsert?: Prisma.UserUpsertWithoutExcecoesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExcecoesInput, Prisma.UserUpdateWithoutExcecoesInput>, Prisma.UserUncheckedUpdateWithoutExcecoesInput>
+}
+
+export type UserCreateNestedOneWithoutMovimentacoesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMovimentacoesInput, Prisma.UserUncheckedCreateWithoutMovimentacoesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMovimentacoesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMovimentacoesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMovimentacoesInput, Prisma.UserUncheckedCreateWithoutMovimentacoesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMovimentacoesInput
+  upsert?: Prisma.UserUpsertWithoutMovimentacoesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMovimentacoesInput, Prisma.UserUpdateWithoutMovimentacoesInput>, Prisma.UserUncheckedUpdateWithoutMovimentacoesInput>
+}
+
+export type UserCreateWithoutPerfilInput = {
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  status?: boolean
+  registrationSource?: $Enums.RegistrationSource
+  ultimoLogin?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  excecoes?: Prisma.UsuarioPermissaoCreateNestedManyWithoutUserInput
+  movimentacoes?: Prisma.MovimentacaoCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPerfilInput = {
+  id?: number
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  status?: boolean
+  registrationSource?: $Enums.RegistrationSource
+  ultimoLogin?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  excecoes?: Prisma.UsuarioPermissaoUncheckedCreateNestedManyWithoutUserInput
+  movimentacoes?: Prisma.MovimentacaoUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPerfilInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPerfilInput, Prisma.UserUncheckedCreateWithoutPerfilInput>
+}
+
+export type UserCreateManyPerfilInputEnvelope = {
+  data: Prisma.UserCreateManyPerfilInput | Prisma.UserCreateManyPerfilInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserUpsertWithWhereUniqueWithoutPerfilInput = {
+  where: Prisma.UserWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPerfilInput, Prisma.UserUncheckedUpdateWithoutPerfilInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPerfilInput, Prisma.UserUncheckedCreateWithoutPerfilInput>
+}
+
+export type UserUpdateWithWhereUniqueWithoutPerfilInput = {
+  where: Prisma.UserWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPerfilInput, Prisma.UserUncheckedUpdateWithoutPerfilInput>
+}
+
+export type UserUpdateManyWithWhereWithoutPerfilInput = {
+  where: Prisma.UserScalarWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutPerfilInput>
+}
+
+export type UserScalarWhereInput = {
+  AND?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  OR?: Prisma.UserScalarWhereInput[]
+  NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  id?: Prisma.IntFilter<"User"> | number
+  name?: Prisma.StringFilter<"User"> | string
+  email?: Prisma.StringFilter<"User"> | string
+  password?: Prisma.StringFilter<"User"> | string
+  role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
+  status?: Prisma.BoolFilter<"User"> | boolean
+  registrationSource?: Prisma.EnumRegistrationSourceFilter<"User"> | $Enums.RegistrationSource
+  perfilId?: Prisma.IntNullableFilter<"User"> | number | null
+  ultimoLogin?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+}
+
+export type UserCreateWithoutExcecoesInput = {
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  status?: boolean
+  registrationSource?: $Enums.RegistrationSource
+  ultimoLogin?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  perfil?: Prisma.PerfilCreateNestedOneWithoutUsuariosInput
+  movimentacoes?: Prisma.MovimentacaoCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutExcecoesInput = {
+  id?: number
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  status?: boolean
+  registrationSource?: $Enums.RegistrationSource
+  perfilId?: number | null
+  ultimoLogin?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  movimentacoes?: Prisma.MovimentacaoUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutExcecoesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutExcecoesInput, Prisma.UserUncheckedCreateWithoutExcecoesInput>
+}
+
+export type UserUpsertWithoutExcecoesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutExcecoesInput, Prisma.UserUncheckedUpdateWithoutExcecoesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutExcecoesInput, Prisma.UserUncheckedCreateWithoutExcecoesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutExcecoesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutExcecoesInput, Prisma.UserUncheckedUpdateWithoutExcecoesInput>
+}
+
+export type UserUpdateWithoutExcecoesInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationSource?: Prisma.EnumRegistrationSourceFieldUpdateOperationsInput | $Enums.RegistrationSource
+  ultimoLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  perfil?: Prisma.PerfilUpdateOneWithoutUsuariosNestedInput
+  movimentacoes?: Prisma.MovimentacaoUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutExcecoesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationSource?: Prisma.EnumRegistrationSourceFieldUpdateOperationsInput | $Enums.RegistrationSource
+  perfilId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ultimoLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  movimentacoes?: Prisma.MovimentacaoUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutMovimentacoesInput = {
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  status?: boolean
+  registrationSource?: $Enums.RegistrationSource
+  ultimoLogin?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  perfil?: Prisma.PerfilCreateNestedOneWithoutUsuariosInput
+  excecoes?: Prisma.UsuarioPermissaoCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutMovimentacoesInput = {
+  id?: number
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  status?: boolean
+  registrationSource?: $Enums.RegistrationSource
+  perfilId?: number | null
+  ultimoLogin?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  excecoes?: Prisma.UsuarioPermissaoUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutMovimentacoesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMovimentacoesInput, Prisma.UserUncheckedCreateWithoutMovimentacoesInput>
+}
+
+export type UserUpsertWithoutMovimentacoesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMovimentacoesInput, Prisma.UserUncheckedUpdateWithoutMovimentacoesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMovimentacoesInput, Prisma.UserUncheckedCreateWithoutMovimentacoesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMovimentacoesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMovimentacoesInput, Prisma.UserUncheckedUpdateWithoutMovimentacoesInput>
+}
+
+export type UserUpdateWithoutMovimentacoesInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationSource?: Prisma.EnumRegistrationSourceFieldUpdateOperationsInput | $Enums.RegistrationSource
+  ultimoLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  perfil?: Prisma.PerfilUpdateOneWithoutUsuariosNestedInput
+  excecoes?: Prisma.UsuarioPermissaoUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMovimentacoesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationSource?: Prisma.EnumRegistrationSourceFieldUpdateOperationsInput | $Enums.RegistrationSource
+  perfilId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ultimoLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  excecoes?: Prisma.UsuarioPermissaoUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateManyPerfilInput = {
+  id?: number
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  status?: boolean
+  registrationSource?: $Enums.RegistrationSource
+  ultimoLogin?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserUpdateWithoutPerfilInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationSource?: Prisma.EnumRegistrationSourceFieldUpdateOperationsInput | $Enums.RegistrationSource
+  ultimoLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  excecoes?: Prisma.UsuarioPermissaoUpdateManyWithoutUserNestedInput
+  movimentacoes?: Prisma.MovimentacaoUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPerfilInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationSource?: Prisma.EnumRegistrationSourceFieldUpdateOperationsInput | $Enums.RegistrationSource
+  ultimoLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  excecoes?: Prisma.UsuarioPermissaoUncheckedUpdateManyWithoutUserNestedInput
+  movimentacoes?: Prisma.MovimentacaoUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateManyWithoutPerfilInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationSource?: Prisma.EnumRegistrationSourceFieldUpdateOperationsInput | $Enums.RegistrationSource
+  ultimoLogin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type UserCountOutputType
+ */
+
+export type UserCountOutputType = {
+  excecoes: number
+  movimentacoes: number
+}
+
+export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  excecoes?: boolean | UserCountOutputTypeCountExcecoesArgs
+  movimentacoes?: boolean | UserCountOutputTypeCountMovimentacoesArgs
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCountOutputType
+   */
+  select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountExcecoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UsuarioPermissaoWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMovimentacoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MovimentacaoWhereInput
+}
 
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -472,8 +948,14 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   role?: boolean
   status?: boolean
   registrationSource?: boolean
+  perfilId?: boolean
+  ultimoLogin?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  perfil?: boolean | Prisma.User$perfilArgs<ExtArgs>
+  excecoes?: boolean | Prisma.User$excecoesArgs<ExtArgs>
+  movimentacoes?: boolean | Prisma.User$movimentacoesArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -484,8 +966,11 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   status?: boolean
   registrationSource?: boolean
+  perfilId?: boolean
+  ultimoLogin?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  perfil?: boolean | Prisma.User$perfilArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -496,8 +981,11 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   status?: boolean
   registrationSource?: boolean
+  perfilId?: boolean
+  ultimoLogin?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  perfil?: boolean | Prisma.User$perfilArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -508,15 +996,33 @@ export type UserSelectScalar = {
   role?: boolean
   status?: boolean
   registrationSource?: boolean
+  perfilId?: boolean
+  ultimoLogin?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "status" | "registrationSource" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "status" | "registrationSource" | "perfilId" | "ultimoLogin" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  perfil?: boolean | Prisma.User$perfilArgs<ExtArgs>
+  excecoes?: boolean | Prisma.User$excecoesArgs<ExtArgs>
+  movimentacoes?: boolean | Prisma.User$movimentacoesArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  perfil?: boolean | Prisma.User$perfilArgs<ExtArgs>
+}
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  perfil?: boolean | Prisma.User$perfilArgs<ExtArgs>
+}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
-  objects: {}
+  objects: {
+    perfil: Prisma.$PerfilPayload<ExtArgs> | null
+    excecoes: Prisma.$UsuarioPermissaoPayload<ExtArgs>[]
+    movimentacoes: Prisma.$MovimentacaoPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
@@ -525,6 +1031,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     role: $Enums.Role
     status: boolean
     registrationSource: $Enums.RegistrationSource
+    perfilId: number | null
+    ultimoLogin: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -921,6 +1429,9 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  perfil<T extends Prisma.User$perfilArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$perfilArgs<ExtArgs>>): Prisma.Prisma__PerfilClient<runtime.Types.Result.GetResult<Prisma.$PerfilPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  excecoes<T extends Prisma.User$excecoesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$excecoesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UsuarioPermissaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  movimentacoes<T extends Prisma.User$movimentacoesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$movimentacoesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovimentacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -957,6 +1468,8 @@ export interface UserFieldRefs {
   readonly role: Prisma.FieldRef<"User", 'Role'>
   readonly status: Prisma.FieldRef<"User", 'Boolean'>
   readonly registrationSource: Prisma.FieldRef<"User", 'RegistrationSource'>
+  readonly perfilId: Prisma.FieldRef<"User", 'Int'>
+  readonly ultimoLogin: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -976,6 +1489,10 @@ export type UserFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -994,6 +1511,10 @@ export type UserFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1011,6 +1532,10 @@ export type UserFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which User to fetch.
    */
@@ -1060,6 +1585,10 @@ export type UserFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where?: Prisma.UserWhereInput
@@ -1107,6 +1636,10 @@ export type UserFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which Users to fetch.
    */
@@ -1156,6 +1689,10 @@ export type UserCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * The data needed to create a User.
    */
   data: Prisma.XOR<Prisma.UserCreateInput, Prisma.UserUncheckedCreateInput>
@@ -1189,6 +1726,10 @@ export type UserCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.UserCreateManyInput | Prisma.UserCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1203,6 +1744,10 @@ export type UserUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * The data needed to update a User.
    */
@@ -1255,6 +1800,10 @@ export type UserUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Users to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1269,6 +1818,10 @@ export type UserUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * The filter to search for the User to update in case it exists.
    */
@@ -1296,6 +1849,10 @@ export type UserDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter which User to delete.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1316,6 +1873,73 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * User.perfil
+ */
+export type User$perfilArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Perfil
+   */
+  select?: Prisma.PerfilSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Perfil
+   */
+  omit?: Prisma.PerfilOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PerfilInclude<ExtArgs> | null
+  where?: Prisma.PerfilWhereInput
+}
+
+/**
+ * User.excecoes
+ */
+export type User$excecoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UsuarioPermissao
+   */
+  select?: Prisma.UsuarioPermissaoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UsuarioPermissao
+   */
+  omit?: Prisma.UsuarioPermissaoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UsuarioPermissaoInclude<ExtArgs> | null
+  where?: Prisma.UsuarioPermissaoWhereInput
+  orderBy?: Prisma.UsuarioPermissaoOrderByWithRelationInput | Prisma.UsuarioPermissaoOrderByWithRelationInput[]
+  cursor?: Prisma.UsuarioPermissaoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UsuarioPermissaoScalarFieldEnum | Prisma.UsuarioPermissaoScalarFieldEnum[]
+}
+
+/**
+ * User.movimentacoes
+ */
+export type User$movimentacoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Movimentacao
+   */
+  select?: Prisma.MovimentacaoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Movimentacao
+   */
+  omit?: Prisma.MovimentacaoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MovimentacaoInclude<ExtArgs> | null
+  where?: Prisma.MovimentacaoWhereInput
+  orderBy?: Prisma.MovimentacaoOrderByWithRelationInput | Prisma.MovimentacaoOrderByWithRelationInput[]
+  cursor?: Prisma.MovimentacaoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MovimentacaoScalarFieldEnum | Prisma.MovimentacaoScalarFieldEnum[]
+}
+
+/**
  * User without action
  */
 export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1327,4 +1951,8 @@ export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
 }

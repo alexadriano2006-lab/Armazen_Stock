@@ -155,18 +155,18 @@ npx prisma init
 Na raiz do backend, utilize o arquivo `prisma7.config.ts`:
 
 ```typescript
-import 'dotenv/config';
-import { defineConfig, env } from 'prisma/config';
+import "dotenv/config";
+import { defineConfig, env } from "prisma/config";
 
 export default defineConfig({
-  schema: 'prisma/schema.prisma',
+  schema: "prisma/schema.prisma",
 
   migrations: {
-    path: 'prisma/migrations',
+    path: "prisma/migrations",
   },
 
   datasource: {
-    url: env('DIRECT_URL'),
+    url: env("DIRECT_URL"),
   },
 });
 ```
@@ -199,9 +199,9 @@ O Prisma 7 exige um driver adapter para estabelecer a conexão com o banco de da
 Exemplo de inicialização do cliente:
 
 ```typescript
-import 'dotenv/config';
-import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../generated/prisma/client';
+import "dotenv/config";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "../generated/prisma/client";
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL!,
@@ -419,7 +419,7 @@ A proteção das rotas será dividida em duas responsabilidades:
 Exemplo de utilização:
 
 ```typescript
-router.get('/users', authenticate, authorize('ADMIN'), userController.list);
+router.get("/users", authenticate, authorize("ADMIN"), userController.list);
 ```
 
 #### 12.6. Refresh Token e controle de sessão
