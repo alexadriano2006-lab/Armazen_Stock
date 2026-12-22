@@ -9,6 +9,7 @@ export const publicUserSelect = {
   role: true,
   status: true,
   registrationSource: true,
+  perfilId: true,
   createdAt: true,
   updatedAt: true,
 } as const;
@@ -28,7 +29,7 @@ type UpdateUserRepositoryInput = Omit<UpdateUserInput, "password"> & {
   passwordHash?: string;
 };
 
-export class usersRepository {
+export class UsersRepository {
   async createUser(data: CreateUserRepositoryInput) {
     return prisma.user.create({
       data: {
@@ -82,12 +83,21 @@ export class usersRepository {
   }
 
   async updateProfile(userId: number, perfilId: number | null) {
-  return prisma.user.update({
-    where: { id: userId },
-    data: { perfilId },
-    include: { perfil: true }, // Opcional: retorna os dados do perfil atualizado
-  });
- }
+    return prisma.user.update({
+      where: { id: userId },
+      data: { perfilId },
+      select: {
+        ...publicUserSelect,
+        perfil: {
+          select: {
+            id: true,
+            nome: true,
+            descricao: true,
+          },
+        },
+      },
+    });
+  }
 }
 
       

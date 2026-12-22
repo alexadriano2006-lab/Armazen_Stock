@@ -14,8 +14,9 @@ automaticamente o perfil `OPERATOR`.
 
 ### Cadastro administrativo
 
-Um administrador autenticado poderá cadastrar outros usuários e definir
-seus perfis de acesso.
+Um usuário autenticado com `USUARIO/CRIAR` poderá cadastrar outros usuários.
+Definir o perfil de outro usuário exige `USUARIO/ATUALIZAR` e
+`PERFIL/ATUALIZAR`.
 
 ## Requisitos funcionais
 
@@ -24,12 +25,13 @@ Código Descrição
 ---
 
 RF01 Permitir autocadastro de usuários.
-RF02 Permitir cadastro realizado por administrador.
+RF02 Permitir cadastro por usuário com `USUARIO/CRIAR`.
 RF03 Exigir nome completo, e-mail e senha.
 RF04 Validar formato e normalizar o e-mail.
 RF05 Impedir e-mails duplicados.
 RF06 Atribuir `OPERATOR` automaticamente no autocadastro.
-RF07 Permitir que administradores definam o perfil de terceiros.
+RF07 Permitir que usuários com `USUARIO/ATUALIZAR` e `PERFIL/ATUALIZAR`
+definam o perfil de terceiros.
 RF08 Registrar a origem do cadastro.
 RF09 Permitir listar e consultar usuários.
 RF10 Permitir atualizar dados cadastrais.
@@ -58,9 +60,8 @@ armazenadas em texto puro.
 RN04 O autocadastro sempre criará um
 usuário `OPERATOR`.
 
-RN05 Somente administradores poderão
-definir o perfil de outros
-usuários.
+RN05 Somente usuários com permissão para atualizar usuários e perfis poderão
+definir o perfil de outros usuários.
 
 RN06 Usuários inativos não poderão
 realizar login.
@@ -71,9 +72,8 @@ dados cadastrais e o histórico.
 RN08 Somente usuários autorizados
 poderão reativar contas.
 
-RN09 O primeiro administrador deverá ser
-criado por procedimento seguro de
-inicialização.
+RN09 O primeiro usuário deverá receber as permissões necessárias por um
+procedimento seguro de inicialização.
 
 RN10 O JWT somente será emitido após
 validação das credenciais e do
@@ -83,17 +83,17 @@ RN11 Não haverá confirmação de e-mail na
 primeira versão.
 -----------------------------------------------------------------------
 
-## Perfis de acesso
+## Classificação das contas
 
 Perfil Responsabilidade
 
 ---
 
-`ADMIN` Gerenciamento administrativo e de usuários.
-`OPERATOR` Operações permitidas no estoque.
+`ADMIN` Classificação administrativa da conta.
+`OPERATOR` Classificação operacional da conta.
 
-As permissões deverão ser verificadas no backend, não apenas na
-interface.
+Essas classificações não concedem acesso. As permissões do perfil e as
+exceções individuais determinam as ações autorizadas, verificadas no backend.
 
 ## Endpoints previstos
 
@@ -102,11 +102,10 @@ Método Endpoint Acesso Finalidade
 ---
 
 POST `/users/register` Público Autocadastro
-POST `/users` ADMIN Cadastro administrativo
-GET `/users` ADMIN Listar usuários
-GET `/users/:id` ADMIN Consultar usuário
-PUT `/users/:id` Conforme política Atualizar usuário
-PATCH `/users/:id/status` ADMIN Inativar ou reativar
+POST `/users` `USUARIO/CRIAR` Cadastro
+GET `/users` `USUARIO/LER` Listar usuários
+PATCH `/users/:id` `USUARIO/ATUALIZAR` Atualizar usuário
+PATCH `/users/:id/status` `USUARIO/ATUALIZAR` Inativar ou reativar
 POST `/auth/login` Público Autenticar
 POST `/auth/refresh` Refresh Token válido Renovar sessão
 POST `/auth/logout` Autenticado Encerrar sessão

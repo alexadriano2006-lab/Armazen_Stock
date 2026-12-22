@@ -100,6 +100,33 @@ O Refresh Token deverá ser persistido de forma segura, permitir rotação
 e revogação. A estratégia de armazenamento deverá considerar o tipo de
 cliente que consumirá a API.
 
+## Autorização por recurso e ação
+
+As rotas protegidas de `/users`, `/profiles` e `/permissions` usam
+`requirePermission(recurso, acao)` após a autenticação JWT. A decisão é:
+
+- O campo `role` não concede nem bloqueia acesso.
+- Uma exceção individual (`UsuarioPermissao`)
+  prevalece sobre a permissão herdada do perfil.
+- Sem exceção individual, a ação precisa estar associada ao perfil do usuário.
+- Acesso é negado por padrão para usuários inexistentes ou inativos.
+
+Exemplo:
+
+```typescript
+router.get(
+  "/",
+  requirePermission(Recurso.USUARIO, Acao.LER),
+  (req, res, next) => userController.getAllUsers(req, res).catch(next),
+);
+```
+
+A rota de atribuição de perfil exige `USUARIO/ATUALIZAR` e
+`PERFIL/ATUALIZAR`. A criação e a alteração de perfis também são autorizadas
+pelas respectivas ações de `PERFIL`, sem exceção baseada em role. Na
+atualização de um perfil, enviar `permissoes: []` remove todas as permissões
+associadas; na criação, é necessário informar ao menos uma permissão.
+
 ## Padrões de desenvolvimento
 
 - Manter regras de negócio nos Services.

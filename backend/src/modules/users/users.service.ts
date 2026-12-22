@@ -2,7 +2,7 @@
 import bcrypt from "bcrypt";
 
 import { AppError } from "../../shared/errors/app-error.js";
-import { usersRepository } from "./user.repository.js";
+import { UsersRepository } from "./user.repository.js";
 import { ProfileRepository } from "../profile/repository.js";
 
 import type {
@@ -10,8 +10,8 @@ import type {
   UpdateUserInput,
 } from "./user.schema.js";
 
-export class userService {
-  private userRepository = new usersRepository();
+export class UserService {
+  private userRepository = new UsersRepository();
   private perfilRepository = new ProfileRepository();
 
   async registerUser(data: CreateUserInput) {
@@ -23,8 +23,7 @@ export class userService {
       throw new AppError("E-mail já cadastrado", 409);
     }
 
-    const SALT_ROUNDS = 12;
-    const passwordHash = await bcrypt.hash(data.password, SALT_ROUNDS);
+    const passwordHash = await bcrypt.hash(data.password, 12);
 
     const { password, ...userData } = data;
 
@@ -51,7 +50,13 @@ export class userService {
       }
     }
 
-    return this.userRepository.updateUserById(id, data);
+    const { password, ...userData } = data;
+    return this.userRepository.updateUserById(id, {
+      ...userData,
+      ...(password !== undefined && {
+        passwordHash: await bcrypt.hash(password, 12),
+      }),
+    });
   }
 
   async removeUser(id: number) {

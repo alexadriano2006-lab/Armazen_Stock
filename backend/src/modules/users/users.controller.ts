@@ -2,16 +2,16 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
 
-import { userService } from "./users.service.js";
+import { UserService } from "./users.service.js";
 
 import {
+  assignUserProfileSchema,
   createUserSchema,
   updateUserSchema,
 } from "./user.schema.js";
 
 export class UserController {
-
-  private userService = new userService();
+  private userService = new UserService();
 
   async postUser(req: Request, res: Response): Promise<void> {
     const validation = createUserSchema.safeParse(req.body);
@@ -88,5 +88,33 @@ export class UserController {
     const allUsers = await this.userService.listAllUsers();
 
     res.status(200).json(allUsers);
+  }
+
+  async assignProfile(req: Request, res: Response): Promise<void> {
+    const userId = Number(req.params.id);
+
+    if (!Number.isInteger(userId) || userId <= 0) {
+      res.status(400).json({
+        message: "ID do usuário inválido.",
+      });
+      return;
+    }
+
+    const validation = assignUserProfileSchema.safeParse(req.body);
+
+    if (!validation.success) {
+      res.status(400).json({
+        message: "Dados inválidos para atribuição de perfil.",
+        errors: z.flattenError(validation.error),
+      });
+      return;
+    }
+
+    const user = await this.userService.assignUserProfile(
+      userId,
+      validation.data.perfilId,
+    );
+
+    res.status(200).json({ user });
   }
 }

@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Armazen Stock",
+    "slug": "armazen-stock",
+    "scheme": "armazenstock",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

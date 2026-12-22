@@ -16,7 +16,7 @@ Também são armazenadas informações sobre a origem do cadastro, situação da
 | name               | String             | Sim         | Nome completo do usuário.                                              |
 | email              | String             | Sim         | Endereço de e-mail único, utilizado para identificação e autenticação. |
 | password           | String             | Sim         | Hash bcrypt da senha. A senha original nunca deve ser armazenada.      |
-| role               | Role               | Sim         | Perfil de acesso responsável por determinar as permissões do usuário.  |
+| role               | Role               | Sim         | Classificação da conta; não concede permissões de acesso.              |
 | status             | Boolean            | Sim         | Indica se a conta está ativa ou inativa.                               |
 | registrationSource | RegistrationSource | Sim         | Identifica a origem do cadastro.                                       |
 | createdAt          | DateTime           | Sim         | Data e horário de criação do registro.                                 |
@@ -26,10 +26,11 @@ Também são armazenadas informações sobre a origem do cadastro, situação da
 
 ### Role
 
-Define o perfil de acesso e as permissões atribuídas ao usuário.
+Classifica o tipo de conta. As permissões de acesso são definidas pelo
+perfil associado e pelas exceções individuais, não por este campo.
 
-- `ADMIN`: perfil administrativo, com acesso às funcionalidades administrativas e de gerenciamento do sistema.
-- `OPERATOR`: perfil operacional, destinado às atividades rotineiras de gerenciamento de estoque, respeitando as permissões estabelecidas.
+- `ADMIN`: classificação administrativa da conta.
+- `OPERATOR`: classificação operacional da conta.
 
 ### RegistrationSource
 
@@ -71,7 +72,7 @@ model User {
 - O sistema permitirá o autocadastro de usuários.
 - O perfil padrão do autocadastro será `OPERATOR`, definido exclusivamente pelo backend.
 - O usuário não poderá definir ou alterar seu próprio perfil de acesso.
-- Administradores poderão cadastrar usuários e definir seus respectivos perfis, conforme suas permissões.
+- Usuários com as permissões apropriadas poderão cadastrar usuários e definir seus respectivos perfis.
 - O e-mail deverá ser normalizado antes da persistência.
 - Não será permitido cadastrar dois usuários com o mesmo e-mail.
 
@@ -84,8 +85,8 @@ model User {
 
 ### Controle de acesso
 
-- O campo `role` determinará as permissões de cada usuário.
-- O backend deverá verificar as permissões antes de executar operações restritas.
+- O backend deverá verificar as permissões do perfil e as exceções individuais antes de executar operações restritas.
+- O campo `role` não concede permissões nem substitui as verificações de acesso.
 - Usuários inativos não poderão realizar autenticação.
 - Alterações de perfil deverão ser restritas a usuários autorizados.
 
@@ -109,8 +110,8 @@ model User {
 ## Observações para implementação
 
 1. Utilizar `publicUserSelect` para impedir a exposição do campo `password` nas respostas da API.
-2. O backend deverá ignorar ou rejeitar tentativas de atribuição de `ADMIN` durante o autocadastro.
-3. A criação do primeiro administrador deverá ocorrer por um procedimento seguro de inicialização.
+2. O backend deverá definir `OPERATOR` como classificação padrão no autocadastro; `role` não concede acesso.
+3. O primeiro usuário deverá receber as permissões iniciais por um procedimento seguro de inicialização.
 4. A autenticação deverá utilizar JWT, com validação das credenciais e verificação do status da conta.
 5. A autorização deverá ser aplicada por middleware, respeitando as permissões de cada perfil.
-6. Avaliar futuramente a inclusão de campos de auditoria, como `createdById`, para identificar o administrador responsável pela criação de uma conta.
+6. Avaliar futuramente campos de auditoria, como `createdById`, para identificar quem criou uma conta.

@@ -8,6 +8,19 @@ export class ProfileRepository {
     });
   }
 
+  async buscarCompletoPorId(id: number) {
+    return prisma.perfil.findUnique({
+      where: { id },
+      include: {
+        permissoes: {
+          include: {
+            permissao: true,
+          },
+        },
+      },
+    });
+  }
+
   async buscarPorNome(nome: string) {
     return prisma.perfil.findUnique({
       where: { nome },
@@ -86,6 +99,12 @@ export class ProfileRepository {
   async deletar(id: number) {
     return prisma.perfil.delete({
       where: { id },
+    });
+  }
+
+  async contarUsuarios(id: number) {
+    return prisma.user.count({
+      where: { perfilId: id },
     });
   }
 }

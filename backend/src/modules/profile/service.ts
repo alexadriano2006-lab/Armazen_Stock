@@ -1,66 +1,98 @@
-
-import { ProfileRepository } from "./repository.js";
 import { AppError } from "../../shared/errors/app-error.js";
-import { userService } from "../users/users.service.js";
+import { ProfileRepository } from "./repository.js";
+import { UserService } from "../users/users.service.js";
+import type { CreateProfileInput, UpdateProfileInput } from "./schema.js";
 
-export class servicePerfil {
+export class ProfileService {
   private profileRepository = new ProfileRepository();
-  private userService = new userService();
+  private userService = new UserService();
 
-  async criarPerfil(
-    nome: string,
-    descricao: string,
-    permissoes: number[],
-  ) {
-    // Verifica se já existe um perfil com o mesmo nome
-    const perfilExistente =
-      await this.profileRepository.buscarPorNome(nome);
+  async listProfiles() {
+    return this.profileRepository.listarTodos();
+  }
 
-    if (perfilExistente) {
+  async createProfile(data: CreateProfileInput) {
+    const existing = await this.profileRepository.buscarPorNome(data.nome);
+    if (existing) {
       throw new AppError("Já existe um perfil com este nome", 409);
     }
 
-    // Verifica se existem permissões duplicadas
-    const permissoesUnicas = new Set(permissoes);
+    await this.validatePermissions(data.permissoes);
 
-    if (permissoesUnicas.size !== permissoes.length) {
-      throw new AppError("Existem permissões duplicadas", 400);
-    }
-
-    // Verifica se todas as permissões existem
-    const permissoesEncontradas =
-      await this.profileRepository.buscarPermissoesPorIds(permissoes);
-
-    if (permissoesEncontradas.length !== permissoes.length) {
-      throw new AppError(
-        "Uma ou mais permissões não foram encontradas",
-        404,
-      );
-    }
-
-    // Cria o perfil
-    const perfil = await this.profileRepository.criar({
-      nome,
-      descricao,
+    const profile = await this.profileRepository.criar({
+      nome: data.nome,
+      descricao: data.descricao,
     });
 
-    // Vincula as permissões ao perfil
     return this.profileRepository.definirPermissoes(
-      perfil.id,
-      permissoes,
+      profile.id,
+      data.permissoes,
     );
   }
 
-  async atribuirPerfil(userId: number, perfilId: number) {
-    // Verifica se o perfil existe
-    const perfilExistente =
-      await this.profileRepository.buscarPorId(perfilId);
-
-    if (!perfilExistente) {
+  async updateProfile(id: number, data: UpdateProfileInput) {
+    const existing = await this.profileRepository.buscarPorId(id);
+    if (!existing) {
       throw new AppError("Perfil não encontrado", 404);
     }
 
-    // Atribui o perfil ao usuário
-    return this.userService.assignUserProfile(userId, perfilId);
+    if (data.nome && data.nome !== existing.nome) {
+      const profileWithName = await this.profileRepository.buscarPorNome(
+        data.nome,
+      );
+      if (profileWithName) {
+        throw new AppError("Já existe um perfil com este nome", 409);
+      }
+    }
+
+    if (data.permissoes) {
+      await this.validatePermissions(data.permissoes);
+    }
+
+    if (data.nome !== undefined || data.descricao !== undefined) {
+      await this.profileRepository.atualizar(id, {
+        ...(data.nome !== undefined && { nome: data.nome }),
+        ...(data.descricao !== undefined && { descricao: data.descricao }),
+      });
+    }
+
+    if (data.permissoes !== undefined) {
+      await this.profileRepository.definirPermissoes(id, data.permissoes);
+    }
+
+    return this.profileRepository.buscarCompletoPorId(id);
+  }
+
+  async deleteProfile(id: number) {
+    const existing = await this.profileRepository.buscarPorId(id);
+    if (!existing) {
+      throw new AppError("Perfil não encontrado", 404);
+    }
+
+    if (await this.profileRepository.contarUsuarios(id)) {
+      throw new AppError(
+        "Não é possível excluir um perfil atribuído a usuários",
+        409,
+      );
+    }
+
+    return this.profileRepository.deletar(id);
+  }
+
+  async assignProfile(userId: number, profileId: number | null) {
+    return this.userService.assignUserProfile(userId, profileId);
+  }
+
+  private async validatePermissions(permissionIds: number[]) {
+    if (new Set(permissionIds).size !== permissionIds.length) {
+      throw new AppError("Existem permissões duplicadas", 400);
+    }
+
+    const found = await this.profileRepository.buscarPermissoesPorIds(
+      permissionIds,
+    );
+    if (found.length !== permissionIds.length) {
+      throw new AppError("Uma ou mais permissões não foram encontradas", 404);
+    }
   }
 }

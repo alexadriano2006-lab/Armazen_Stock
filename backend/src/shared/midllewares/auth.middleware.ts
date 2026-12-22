@@ -1,8 +1,8 @@
 import type { Request, Response, NextFunction } from "express";
-import * as Jwt from "jsonwebtoken";
+import jwt, { type JwtPayload } from "jsonwebtoken";
 import { AppError } from "../errors/app-error.js";
 
-interface AuthenticatedRequest extends Request {
+export interface AuthenticatedRequest extends Request {
   user?: {
     id: number;
   };
@@ -31,7 +31,22 @@ export async function authMiddleware(
     throw new AppError("JWT_SECRET não configurado", 500);
   }
 
-  const decoded = Jwt.verify(token, JWT_SECRET);
+  let decoded: string | JwtPayload;
+
+  try {
+    decoded = jwt.verify(token, JWT_SECRET);
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      ["JsonWebTokenError", "TokenExpiredError", "NotBeforeError"].includes(
+        error.name,
+      )
+    ) {
+      throw new AppError("Token inválido ou expirado", 401);
+    }
+
+    throw error;
+  }
 
   if (typeof decoded === "string" || !decoded.sub) {
     throw new AppError("Token inválido", 401);

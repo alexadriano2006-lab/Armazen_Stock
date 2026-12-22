@@ -376,14 +376,13 @@ O processo de autenticação seguirá o fluxo:
 
 #### 12.4. Estrutura do JWT
 
-O Access Token conterá apenas informações necessárias para identificar e autorizar o usuário.
+O Access Token conterá apenas informações necessárias para identificar o usuário.
 
 Exemplo de payload:
 
 ```json
 {
   "sub": "uuid-do-usuario",
-  "role": "OPERATOR",
   "iat": 1795200000,
   "exp": 1795200900
 }
@@ -392,7 +391,6 @@ Exemplo de payload:
 Onde:
 
 - `sub`: identificador único do usuário.
-- `role`: perfil de acesso.
 - `iat`: data de emissão do token.
 - `exp`: data de expiração.
 
@@ -412,14 +410,20 @@ A proteção das rotas será dividida em duas responsabilidades:
 
 **Authorize:**
 
-- Verificar o perfil do usuário autenticado.
-- Permitir ou bloquear o acesso conforme as permissões definidas.
-- Impedir que usuários OPERATORS acessem recursos exclusivos de ADMIN.
+- Verificar a permissão do usuário autenticado para o recurso e a ação.
+- Usar as permissões do perfil e exceções individuais; o campo `role` não
+  concede acesso.
+- Negar o acesso por padrão quando não houver uma permissão concedida.
 
 Exemplo de utilização:
 
 ```typescript
-router.get("/users", authenticate, authorize("ADMIN"), userController.list);
+router.get(
+  "/users",
+  authenticate,
+  requirePermission(Recurso.USUARIO, Acao.LER),
+  userController.list,
+);
 ```
 
 #### 12.6. Refresh Token e controle de sessão

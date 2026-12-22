@@ -9,6 +9,10 @@ export const createUserSchema = z.object({
 
 export const updateUserSchema = createUserSchema.partial();
 
+export const assignUserProfileSchema = z.object({
+  perfilId: z.number().int().positive().nullable(),
+});
+
 export type CreateUserInput = z.infer<typeof createUserSchema>;
 
 export type UpdateUserInput = z.infer<typeof updateUserSchema>;
