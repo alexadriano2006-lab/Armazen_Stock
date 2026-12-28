@@ -1,4 +1,4 @@
-import { findUserByEmailForAuth, updateLastLogin } from "./auth.repository.js";
+import { findUserByEmailForAuth, updateLastLogin, findUserByIdForAuth } from "./auth.repository.js";
 import type { LoginUserInput } from "./auth.schema.js";
 import { AppError } from "../../../shared/errors/app-error.js";
 import bcrypt from "bcrypt";
@@ -45,4 +45,23 @@ export async function generateToken(userId: number) {
   }
 
   return jwt.sign({ sub: String(userId) }, JWT_SECRET, { expiresIn: "1h" });
+}
+
+export async function getAuthenticatedUser(userId: number) {
+  const user = await findUserByIdForAuth(userId);
+
+  if (!user) {
+    throw new AppError("Usuário não encontrado", 404);
+  }
+
+  if (!user.status) {
+    throw new AppError("Acesso negado", 403);
+  }
+
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+  };
 }

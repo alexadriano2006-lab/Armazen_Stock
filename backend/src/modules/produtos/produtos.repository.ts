@@ -11,6 +11,7 @@ const publicUserSelect = {
 
 export class ProdutosRepository {
 
+ // 1 - criar
  async criarProduto(data: criarProdutoInput) {
     return await prisma.produto.create({
         data,
@@ -18,17 +19,37 @@ export class ProdutosRepository {
     })
  }
 
+  // 2 - atualizar
+  async atualizarProdutoPorId(id: number, data: atualizarProdutoInput) {
+    return await prisma.produto.update({
+        where: {id},
+        data,
+        select: publicUserSelect,
+    })
+ }
+
+    // 3 - deletar
+    async deletarPorId(id: number) {
+        return await prisma.produto.delete({
+            where: {id}
+        })
+    }
+
+ 
+ async buscarPorId (id: number) {
+    return await prisma.produto.findUnique({
+        where : {id},
+        select: publicUserSelect
+    })
+ }
+
+
  async listarTodosOsProdutos(){
     return await prisma.produto.findMany({
         orderBy : {
             id: 'asc',
         },
-    })
- }
-
- async buscarPorId (id: number) {
-    return await prisma.produto.findUnique({
-        where : {id},
+        select: publicUserSelect
     })
  }
 
@@ -37,14 +58,6 @@ export class ProdutosRepository {
         where : {
             sku
         },
-        select: publicUserSelect,
-    })
- }
-
- async atualizarProdutoPorId(id: number, data: atualizarProdutoInput) {
-    return await prisma.produto.update({
-        where: {id},
-        data,
         select: publicUserSelect,
     })
  }

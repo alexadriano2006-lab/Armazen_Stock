@@ -1,8 +1,17 @@
+
 const API_BASE = "/api";
-let authToken = null;
+const TOKEN_KEY = "authToken";
+
+let authToken = localStorage.getItem(TOKEN_KEY);
 
 export function setAuthToken(token) {
   authToken = token;
+
+  if (token) {
+    localStorage.setItem(TOKEN_KEY, token);
+  } else {
+    localStorage.removeItem(TOKEN_KEY);
+  }
 }
 
 async function request(path, options = {}) {
@@ -23,6 +32,7 @@ async function request(path, options = {}) {
     const message =
       (data && typeof data === "object" && data.message) ||
       `Erro HTTP ${response.status}`;
+
     const error = new Error(message);
     error.status = response.status;
     error.data = data;
@@ -40,3 +50,4 @@ export const api = {
     request(path, { method: "PATCH", body: JSON.stringify(body) }),
   delete: (path) => request(path, { method: "DELETE" }),
 };
+

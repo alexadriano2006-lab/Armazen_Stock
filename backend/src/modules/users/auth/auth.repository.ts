@@ -18,3 +18,12 @@ export async function updateLastLogin(userId: number) {
     },
   });
 }
+
+
+export async function findUserByIdForAuth(userId: number) {
+  return prisma.user.findUnique({
+    where: {
+      id: userId,
+    },
+  });
+}

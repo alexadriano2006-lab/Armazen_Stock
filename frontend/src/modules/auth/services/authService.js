@@ -1,3 +1,4 @@
+
 import { api, setAuthToken } from "../../../shared/services/api.js";
 
 export const authService = {
@@ -15,5 +16,15 @@ export const authService = {
 
     setAuthToken(result.token);
     return result;
+  },
+
+  async me() {
+    const result = await api.get("/auth/me");
+
+    if (!result?.user || typeof result.user !== "object") {
+      throw new Error("Não foi possível recuperar o usuário autenticado.");
+    }
+
+    return result.user;
   },
 };

@@ -4,6 +4,7 @@ import { authMiddleware } from "./shared/midllewares/auth.middleware.js";
 import userRoute from "./modules/users/users.routes.js";
 import authRoute from "./modules/users/auth/auth.routes.js";
 import profileRoute from "./modules/profile/routes.js";
+import produtoRoute from "./modules/produtos/produtos.routes.js";
 import permissionRoute from "./modules/permissoes/routes.js";
 
 const app = express();
@@ -48,6 +49,7 @@ app.get("/health", (_req, res) => {
 app.use("/auth", authRoute); // Público: login e emissão do JWT
 app.use("/users", authMiddleware, userRoute); // Protegido: exige Bearer token
 app.use("/profiles", authMiddleware, profileRoute);
+app.use("/produtos", authMiddleware, produtoRoute);
 app.use("/permissions", authMiddleware, permissionRoute);
 
 app.use(errorMiddleware);

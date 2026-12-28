@@ -5,34 +5,43 @@ import { criarProdutoInput, atualizarProdutoInput } from "./produtos.schema.js";
 
 import { number, string } from "zod";
 import app from "../../app.js";
+import { throwDeprecation } from "node:process";
 
 export class ProdutosService {
 
     private produtosRespository = new ProdutosRepository();
     
+    // 1 - criar
     async registrarProduto(data: criarProdutoInput) {
 
-    const produtoexistente = await this.produtosRespository.buscarPorSku(data.sku)
-
-    if(produtoexistente) {
-         throw new AppError('Já existe um produto utilizando este código', 404)
-    }
      return await this.produtosRespository.criarProduto(data)
 
    }
 
-   async listarTodosProdutosPorOrdemId(){
+    // 2 - atualizar
+    async atualizarProduto(id: number, data: atualizarProdutoInput){
 
-    const produtos = await this.produtosRespository.listarTodosOsProdutos();
+    const produto = await this.produtosRespository.atualizarProdutoPorId(id, data)
 
-    if(produtos !== null) {
-        throw new AppError('Nao foi possivel carregar lista', 500)
+    if(!produto || null){
+        throw new AppError('Não foi possivel atualizar este produto', 401);
+    }
+     return produto;
+  }
+
+  // 3 - deletar produto
+  async deletarProduto(id: number){
+    
+    const produtoId = await this.produtosRespository.buscarPorId(id)
+
+    if (!produtoId) {
+        throw new AppError('nao foi possivel deletar, produto inexistent4e', 404)
     }
 
-    return produtos
-     
-   }
-
+    return await this.produtosRespository.deletarPorId(id);
+  }
+   
+   // 4 - consultar por ID 
    async consultarPorId(id: number){
 
     const produtoId = await this.produtosRespository.buscarPorId(id)
@@ -43,6 +52,21 @@ export class ProdutosService {
     return produtoId;
    }
 
+
+   // 5 - listar todos os produtos
+   async listarTodosProdutosPorOrdemId(){
+
+    const produtos = await this.produtosRespository.listarTodosOsProdutos();
+
+    if(produtos.length === 0) {
+        throw new AppError('Nao ha produtos cadastrados', 500)
+    }
+
+    return produtos;
+     
+   }
+
+   // 6 - consultar por SKU
    async consultarPorSku(sku: string) {
     
     const produtoSku = await this.produtosRespository.buscarPorSku(sku)
@@ -53,14 +77,6 @@ export class ProdutosService {
     return produtoSku;
   }
 
-  async atualizarProduto(id: number, data: atualizarProdutoInput){
 
-    const produto = await this.produtosRespository.atualizarProdutoPorId(id, data)
-
-    if(!produto || null){
-        throw new AppError('Não foi possivel atualizar este produto', 401);
-    }
-     return produto;
-  }
 
 }

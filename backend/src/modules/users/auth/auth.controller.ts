@@ -1,7 +1,8 @@
 import type { Request, Response } from "express";
 import { loginUserSchema } from "./auth.schema.js";
 import { z } from "zod";
-import { authLogin } from "./auth.service.js";
+import { authLogin, getAuthenticatedUser  } from "./auth.service.js";
+import type { AuthenticatedRequest } from "../../../shared/midllewares/auth.middleware.js";
 
 export async function loginAccount(req: Request, res: Response) {
   const validation = loginUserSchema.safeParse(req.body);
@@ -18,4 +19,13 @@ export async function loginAccount(req: Request, res: Response) {
   const result = await authLogin(validation.data);
 
   return res.status(200).json(result);
+}
+
+export async function getCurrentUser(
+  req: AuthenticatedRequest,
+  res: Response,
+) {
+  const user = await getAuthenticatedUser(req.user!.id);
+
+  return res.status(200).json({ user });
 }
