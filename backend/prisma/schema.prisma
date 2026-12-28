@@ -9,10 +9,6 @@ datasource db {
 
 // --- ENUMS EXISTENTES ---
 
-enum Role {
-  ADMIN
-  OPERATOR
-}
 
 enum RegistrationSource {
   SELF
@@ -49,7 +45,6 @@ model User {
   name               String
   email              String             @unique
   password           String
-  role               Role               @default(OPERATOR)
   status             Boolean            @default(true)
   registrationSource RegistrationSource @default(SELF)
   perfilId           Int?

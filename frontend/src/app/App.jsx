@@ -7,6 +7,8 @@ import ProductsPage from "../modules/produtos/ProductsPage.jsx";
 import LoginPage from "../modules/auth/LoginPage.jsx";
 import { setAuthToken } from "../shared/services/api.js";
 import { authService } from "../modules/auth/services/authService.js";
+import ProfilesListScreen from "../modules/profiles/screens/ProfilesListScreen.jsx";
+import ProfileFormScreen from "../modules/profiles/screens/ProfileFormScreen.jsx";
 
 const pageMeta = {
   dashboard: {
@@ -21,12 +23,25 @@ const pageMeta = {
     title: "Produtos",
     subtitle: "Gerencie produtos e acompanhe o estoque",
   },
+  profiles: {
+    title: "Perfis",
+    subtitle: "Gerencie perfis e permissões de acesso",
+  },
+  "profile-create": {
+    title: "Novo perfil",
+    subtitle: "Cadastre um perfil e defina suas permissões",
+  },
+  "profile-edit": {
+    title: "Editar perfil",
+    subtitle: "Atualize os dados e permissões do perfil",
+  },
 };
 
 export default function App() {
   const [page, setPage] = useState("dashboard");
   const [user, setUser] = useState(null);
   const [loadingSession, setLoadingSession] = useState(true);
+  const [selectedProfile, setSelectedProfile] = useState(null);
 
   useEffect(() => {
     async function restoreSession() {
@@ -94,6 +109,36 @@ export default function App() {
           {page === "dashboard" ? <DashboardPage /> : null}
           {page === "users" ? <UsersPage /> : null}
           {page === "products" ? <ProductsPage /> : null}
+
+          {page === "profiles" ? (
+
+          <ProfilesListScreen
+            onCreate={() => {
+              setSelectedProfile(null);
+              setPage("profile-create");
+            }}
+            onEdit={(profile) => {
+              setSelectedProfile(profile);
+              setPage("profile-edit");
+            }}
+          />
+        ) : null}
+
+        {page === "profile-create" ? (
+          <ProfileFormScreen
+            onBack={() => setPage("profiles")}
+            onSaved={() => setPage("profiles")}
+          />
+        ) : null}
+
+        {page === "profile-edit" ? (
+          <ProfileFormScreen
+            profile={selectedProfile}
+            onBack={() => setPage("profiles")}
+            onSaved={() => setPage("profiles")}
+          />
+        ) : null}
+          
         </main>
       </div>
     </div>

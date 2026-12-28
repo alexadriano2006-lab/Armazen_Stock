@@ -1,4 +1,10 @@
-import { findUserByEmailForAuth, updateLastLogin, findUserByIdForAuth } from "./auth.repository.js";
+
+import {
+  findUserByEmailForAuth,
+  updateLastLogin,
+  findUserByIdForAuth,
+} from "./auth.repository.js";
+
 import type { LoginUserInput } from "./auth.schema.js";
 import { AppError } from "../../../shared/errors/app-error.js";
 import bcrypt from "bcrypt";
@@ -17,7 +23,7 @@ export async function authLogin(data: LoginUserInput) {
     throw new AppError("Credenciais inválidas", 401);
   }
 
-  if (user.status != true) {
+  if (!user.status) {
     throw new AppError("Acesso negado", 403);
   }
 
@@ -31,20 +37,24 @@ export async function authLogin(data: LoginUserInput) {
       id: user.id,
       name: user.name,
       email: user.email,
-      role: user.role,
+      perfilId: user.perfilId,
+      perfil: user.perfil,
     },
   };
 }
 
 export async function generateToken(userId: number) {
-  // geração do JWT
   const JWT_SECRET = process.env.JWT_SECRET;
 
   if (!JWT_SECRET) {
     throw new AppError("JWT_SECRET não configurado", 500);
   }
 
-  return jwt.sign({ sub: String(userId) }, JWT_SECRET, { expiresIn: "1h" });
+  return jwt.sign(
+    { sub: String(userId) },
+    JWT_SECRET,
+    { expiresIn: "1h" },
+  );
 }
 
 export async function getAuthenticatedUser(userId: number) {
@@ -62,6 +72,7 @@ export async function getAuthenticatedUser(userId: number) {
     id: user.id,
     name: user.name,
     email: user.email,
-    role: user.role,
+    perfilId: user.perfilId,
+    perfil: user.perfil,
   };
 }

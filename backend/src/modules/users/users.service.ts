@@ -14,15 +14,26 @@ export class UserService {
   private userRepository = new UsersRepository();
   private perfilRepository = new ProfileRepository();
 
+  private async validarPerfil(perfilId: number) {
+  const perfil = await this.perfilRepository.buscarPorId(perfilId);
+
+  if (!perfil) {
+    throw new AppError("Perfil não encontrado", 404);
+  }
+}
+
   async registerUser(data: CreateUserInput) {
     const existingUser = await this.userRepository.findUserByEmail(
       data.email,
     );
 
+
     if (existingUser) {
       throw new AppError("E-mail já cadastrado", 409);
     }
 
+    await this.validarPerfil(data.perfilId);
+ 
     const passwordHash = await bcrypt.hash(data.password, 12);
 
     const { password, ...userData } = data;
@@ -48,6 +59,10 @@ export class UserService {
       if (emailOwner) {
         throw new AppError("E-mail já cadastrado", 409);
       }
+    }
+
+    if (data.perfilId !== undefined && data.perfilId !== null) {
+      await this.validarPerfil(data.perfilId);
     }
 
     const { password, ...userData } = data;
@@ -82,12 +97,9 @@ export class UserService {
     }
 
     // Verifica se o perfil existe, caso tenha sido informado
-    if (perfilId !== null) {
-      const perfil = await this.perfilRepository.buscarPorId(perfilId);
 
-      if (!perfil) {
-        throw new AppError("Perfil não encontrado", 404);
-      }
+    if (perfilId !== null) {
+      await this.validarPerfil(perfilId);
     }
 
     return this.userRepository.updateProfile(userId, perfilId);
