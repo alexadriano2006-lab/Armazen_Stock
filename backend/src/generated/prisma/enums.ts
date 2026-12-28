@@ -9,14 +9,6 @@
 * 🟢 You can import this file directly.
 */
 
-export const Role = {
-  ADMIN: 'ADMIN',
-  OPERATOR: 'OPERATOR'
-} as const
-
-export type Role = (typeof Role)[keyof typeof Role]
-
-
 export const RegistrationSource = {
   SELF: 'SELF',
   ADMIN: 'ADMIN'

@@ -13,31 +13,34 @@ import {
 export class UserController {
   private userService = new UserService();
 
-  async postUser(req: Request, res: Response): Promise<void> {
-    const validation = createUserSchema.safeParse(req.body);
 
-    if (!validation.success) {
-      res.status(400).json({
-        message: "Dados inválidos.",
-        errors: z.flattenError(validation.error),
-      });
-      return;
-    }
+async postUser(req: Request, res: Response): Promise<void> {
+  const validation = createUserSchema.safeParse(req.body);
 
-    const user = await this.userService.registerUser(validation.data);
-
-    res.status(201).json({
-      user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        status: user.status,
-        createdAt: user.createdAt,
-        updatedAt: user.updatedAt,
-      },
+  if (!validation.success) {
+    res.status(400).json({
+      message: "Dados inválidos.",
+      errors: z.flattenError(validation.error),
     });
+    return;
   }
+
+  const user = await this.userService.registerUser(validation.data);
+
+  res.status(201).json({
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      status: user.status,
+      perfilId: user.perfilId,
+      perfil: user.perfil,
+      createdAt: user.createdAt,
+      updatedAt: user.updatedAt,
+    },
+  });
+}
+
 
   async patchUsers(req: Request, res: Response): Promise<void> {
     const userId = Number(req.params.id);

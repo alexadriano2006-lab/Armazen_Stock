@@ -26,6 +26,14 @@ const icons = {
       <path d="M12 13v9" />
     </>
   ),
+  profiles: (
+  <>
+    <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+    <circle cx="10" cy="7" r="4" />
+    <path d="M20 8v6" />
+    <path d="M17 11h6" />
+  </>
+),
 };
 
 function SidebarIcon({ name }) {
@@ -65,6 +73,13 @@ export default function Sidebar({ current, onNavigate }) {
       label: "Produtos",
       icon: "products",
       hint: "Estoque e catálogo",
+    },
+
+    {
+      id: "profiles",
+      label: "Perfis",
+      icon: "profiles",
+      hint: "Permissões e acessos",
     },
   ];
 

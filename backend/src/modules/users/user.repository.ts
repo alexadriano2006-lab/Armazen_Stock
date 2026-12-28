@@ -1,25 +1,27 @@
+
 import { prisma } from "../../config/database.js";
-import { type CreateUserInput, type UpdateUserInput } from "./user.schema.js";
-import { Role } from "../../generated/prisma/enums.js";
+import {
+  type CreateUserInput,
+  type UpdateUserInput,
+} from "./user.schema.js";
 
 export const publicUserSelect = {
   id: true,
   name: true,
   email: true,
-  role: true,
   status: true,
   registrationSource: true,
   perfilId: true,
+  perfil: {
+    select: {
+      id: true,
+      nome: true,
+      descricao: true,
+    },
+  },
   createdAt: true,
   updatedAt: true,
 } as const;
-
-export interface UpdateUserRepoData {
-  name?: string;
-  email?: string;
-  password?: string;
-  role?: Role;
-}
 
 type CreateUserRepositoryInput = Omit<CreateUserInput, "password"> & {
   passwordHash: string;
@@ -36,7 +38,7 @@ export class UsersRepository {
         name: data.name,
         email: data.email,
         password: data.passwordHash,
-        ...(data.role !== undefined && { role: data.role }),
+        perfilId: data.perfilId,
       },
       select: publicUserSelect,
     });
@@ -48,28 +50,32 @@ export class UsersRepository {
       data: {
         ...(data.name !== undefined && { name: data.name }),
         ...(data.email !== undefined && { email: data.email }),
-        ...(data.passwordHash !== undefined && { password: data.passwordHash }),
-        ...(data.role !== undefined && { role: data.role }),
+        ...(data.passwordHash !== undefined && {
+          password: data.passwordHash,
+        }),
+        ...(data.perfilId !== undefined && {
+          perfilId: data.perfilId,
+        }),
       },
       select: publicUserSelect,
     });
   }
 
   async deleteUserById(id: number) {
-    return await prisma.user.delete({
+    return prisma.user.delete({
       where: { id },
     });
   }
 
   async findAllUsers() {
-    return await prisma.user.findMany({
+    return prisma.user.findMany({
       orderBy: { id: "asc" },
       select: publicUserSelect,
     });
   }
 
   async findUserById(id: number) {
-    return await prisma.user.findUnique({
+    return prisma.user.findUnique({
       where: { id },
       select: publicUserSelect,
     });
@@ -86,16 +92,7 @@ export class UsersRepository {
     return prisma.user.update({
       where: { id: userId },
       data: { perfilId },
-      select: {
-        ...publicUserSelect,
-        perfil: {
-          select: {
-            id: true,
-            nome: true,
-            descricao: true,
-          },
-        },
-      },
+      select: publicUserSelect,
     });
   }
 }
